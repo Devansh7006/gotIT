@@ -1,0 +1,151 @@
+type,person_name,category_raw,description_raw,location_text,event_time,photo,verification_question
+lost,Rohan Thakur,student id,off white student id photo of a boy with glasses,inside Cricket Ground,2026-11-11 08:55,,
+found,Riya Agarwal,casio calculator,light grey casio calculator cover on it,near food court,2026-11-11 09:05,img/placeholder/calculator.jpg,Is there anything written on the back?
+lost,Aditi Goswami,tws,tws,Ninad Ground,2026-11-11 10:05,,
+lost,Tanya Agarwal,chhatri,green chhatri with long handle,inside Canteen,2026-11-11 11:05,img/placeholder/umbrella.jpg,
+lost,Aditi Thakur,scientific calculator,gray scientific calculator,near I and J Block,2026-11-11 14:45,,
+lost,Nisha Thakur,room key,metallic room key,KC Ground,2026-11-11 17:40,img/placeholder/keys.jpg,
+lost,Aditya Pandey,room key,"lost my Honda dark black room key, red tag",inside central library,2026-11-11 18:00,img/placeholder/keys.jpg,
+found,Meera Gupta,keys,"metallic keys red tag, handed to security",near kc ground,2026-11-11 22:46,,What colour is the tag?
+found,Neha Tiwari,headphones,"headphones, left on a bench",near academic block 3,2026-11-12 08:55,img/placeholder/earphones.jpg,Which side is working?
+lost,Rohan Gupta,zipper jacket,lost my zipper jacket,ninad ground,2026-11-12 10:45,img/placeholder/hoodie.jpg,
+found,Isha Bhardwaj,scientific calculator,"scientific calculator, dark black, Casio. scratched screen",Canteen,2026-11-12 12:25,img/placeholder/calculator.jpg,What brand and model is it?
+lost,Sahil Jain,student id,"dark blue student id, B.Tech printed on it and MBA printed on it",wings,2026-11-12 14:40,,
+lost,Rahul Verma,adapter,"lost my Lenovo dark black adapter, long cable",wings,2026-11-12 16:35,img/placeholder/charger.jpg,
+found,Kavya Rathore,identity card,found a cream identity card,G and H Block,2026-11-12 20:11,,Which course is printed on the card?
+found,Priya Sharma,hoody,dark red Wrogn hoody with zipper,Ninad Ground,2026-11-12 21:09,img/placeholder/hoodie.jpg,What size is it?
+lost,Sahil Thakur,earphone case,lost my off white Noise earphone case with only one side and neckband,outside food court,2026-11-13 08:10,img/placeholder/earphones.jpg,
+lost,Isha Dubey,purse,"Puma tan purse, two card slots and brown leather",reading room,2026-11-13 09:50,,
+lost,Kabir Yadav,thermos,"sky blue thermos, dent near the bottom",ab 8,2026-11-13 10:55,,
+lost,Meera Verma,keychain,"keychain, jet black, Hero. bottle opener keychain",food court,2026-11-13 13:20,img/placeholder/keys.jpg,
+lost,Aditi Agarwal,bagpack,jet black bagpack name tag,inside F Block Hostel,2026-11-13 15:40,img/placeholder/backpack.jpg,
+found,Kunal Chaturvedi,earbuds,white Noise earbuds with only one side and neckband,yamuna hostel,2026-11-13 18:30,,What brand and colour are they?
+lost,Ishaan Agarwal,sipper,"lost my Borosil steel sipper, sports cap and straw lid",near academic block 1,2026-11-13 18:35,img/placeholder/water_bottle.jpg,
+found,Aarav Chaturvedi,purse,found a brown purse,academic block 3,2026-11-13 19:35,img/placeholder/wallet.jpg,What kind of card is inside?
+lost,Riya Bhardwaj,steel bottle,steel bottle,outside lib,2026-11-14 09:40,img/placeholder/water_bottle.jpg,
+lost,Kavya Pandey,flask,off white flask scratches,Yamuna Hostel,2026-11-14 11:10,img/placeholder/water_bottle.jpg,
+found,Priya Verma,bag,dark black Puma bag with name tag,f block hostel,2026-11-14 11:19,img/placeholder/backpack.jpg,What is hanging on the zip?
+found,Aman Singh,tws,"maroon Noise tws with sticker on the case and case wid scratch, kept with me",lib,2026-11-14 12:55,img/placeholder/earphones.jpg,Which side is working?
+found,Aman Bhardwaj,sipper,found a sipper,Canteen,2026-11-14 13:05,img/placeholder/water_bottle.jpg,What mark or sticker is on the bottle?
+found,Kavya Gupta,hoody,found a dark blue hoody,near office,2026-11-14 15:45,,What logo is on it?
+lost,Diya Jain,flask,silver flask with sticker on the side,inside main gate,2026-11-14 16:20,img/placeholder/water_bottle.jpg,
+found,Shreya Yadav,flask,found steel Borosil flask with sports cap and straw lid,ab1,2026-11-15 08:17,img/placeholder/water_bottle.jpg,What colour is the lid?
+lost,Kabir Mishra,headphones,"my Samsung dark black headphones, wired type",near academic block 1 (ab1),2026-11-15 10:00,img/placeholder/earphones.jpg,
+lost,Diya Jain,black bag,lost my navy blue black bag rain cover,Cricket Ground,2026-11-15 13:05,img/placeholder/backpack.jpg,
+found,Meera Bhardwaj,flask,white Borosil flask with scratches and dent near the bottom,Yamuna Hostel,2026-11-15 15:32,img/placeholder/water_bottle.jpg,"Is there any dent, and where?"
+found,Ananya Bansal,smartwatch,found a ash Casio smartwatch with silicone strap and cracked glass,e block hostel,2026-11-15 15:40,img/placeholder/watch.jpg,What brand is it?
+lost,Harsh Chauhan,student id,lost my blue student id,library,2026-11-15 16:05,img/placeholder/id_card.jpg,
+found,Vivaan Agarwal,room key,"found a room key, jet black, TVS. small teddy keychain, kept with me",A Block Hostel 2nd floor,2026-11-15 16:05,,What colour is the tag?
+lost,Riya Saxena,school bag,gray school bag,Central Library,2026-11-15 16:10,img/placeholder/backpack.jpg,
+found,Ananya Bansal,chargr,chargr,central library,2026-11-15 16:45,img/placeholder/charger.jpg,"Is the cable damaged or taped, and where?"
+found,Harsh Verma,bag,"found bag, dark grey, American Tourister. rain cover",ninad ground,2026-11-15 17:25,img/placeholder/backpack.jpg,What brand is the bag?
+found,Tarun Dubey,watch,"watch, blue, Fastrack. cracked glass",g and h block,2026-11-15 17:55,img/placeholder/watch.jpg,Is the glass cracked?
+found,Dev Chauhan,thermos,"metallic thermos, sticker on the side",outside entrance,2026-11-15 19:05,,"Is there any dent, and where?"
+found,Sahil Rathore,backpack,found jet black Skybags backpack with notebooks inside and name tag,outside lib,2026-11-15 19:20,,What is hanging on the zip?
+lost,Harsh Sharma,college id,lost my sky blue college id with red lanyard and MBA printed on it,inside ninad,2026-11-16 08:00,img/placeholder/id_card.jpg,
+found,Rohan Verma,purse,"found a dark black Fastrack purse with no cash and cards inside, handed to security",academic block 3,2026-11-16 08:20,img/placeholder/wallet.jpg,What colour is the wallet?
+lost,Priya Agarwal,id crd,off white id crd with transparent cover,central library,2026-11-16 08:35,,
+found,Harsh Dubey,id card,white id card photo of a boy with glasses,convention hall,2026-11-16 09:55,img/placeholder/id_card.jpg,"Is there a photo cover, and what colour?"
+found,Neha Chauhan,charging cable,"charging cable, cream, Mi. fast charging",near ab8,2026-11-16 10:00,img/placeholder/charger.jpg,What brand is the charger?
+lost,Kunal Singh,steel bottle,my navy blue Borosil steel bottle with scratches,inside academic block 7,2026-11-16 10:45,img/placeholder/water_bottle.jpg,
+lost,Rahul Gupta,ID card,"blue ID card, BCA printed on it and photo of a boy wid glasses",inside wings,2026-11-16 11:30,img/placeholder/id_card.jpg,
+lost,Kabir Mishra,zipper jacket,"my zipper jacket, olive green, Roadster. hood strings",inside cafeteria,2026-11-16 12:00,img/placeholder/hoodie.jpg,
+found,Ananya Chaturvedi,phone charger,found a phone charger,academic block 12,2026-11-16 12:20,img/placeholder/charger.jpg,What brand is the charger?
+found,Diya Jain,jacket,dark green jacket hood strings,mess,2026-11-16 15:38,,Is there any stain or damage?
+lost,Tanya Verma,school bag,"dark black school bag, rain cover",g and h block,2026-11-16 18:40,img/placeholder/backpack.jpg,
+found,Tarun Goswami,ID card,"ID card, royal blue, . BCA printed on it",inside wings,2026-11-16 20:01,,"Is there a photo cover, and what colour?"
+found,Simran Mishra,id crd,found a off white id crd,administrative block,2026-11-16 20:17,img/placeholder/id_card.jpg,What colour is the lanyard?
+found,Shreya Yadav,id crd,royal blue id crd,ab 7,2026-11-17 00:49,img/placeholder/id_card.jpg,"Is there a photo cover, and what colour?"
+found,Kabir Chaturvedi,ID card,royal blue ID card,lib,2026-11-17 08:15,img/placeholder/id_card.jpg,Which course is printed on the card?
+lost,Diya Bansal,water botle,lost my green Cello water botle with straw lid,academic block 3,2026-11-17 08:25,,
+lost,Isha Chauhan,identity card,my off white identity card photo of a girl wid short hair,inside food court,2026-11-17 10:15,img/placeholder/id_card.jpg,
+lost,Rahul Singh,GLA ID card,"sky blue GLA ID card, blue lanyard and B.Tech printed on it",near auditorium,2026-11-17 10:50,img/placeholder/id_card.jpg,
+found,Harsh Goswami,water botle,found a olive green water botle straw lid,outside academic block 3,2026-11-17 10:59,img/placeholder/water_bottle.jpg,What mark or sticker is on the bottle?
+found,Aman Jain,water botle,"found water botle, handed to security",cafeteria,2026-11-17 12:30,,What colour is the lid?
+found,Simran Jain,key bunch,"found key bunch, dark black, Honda. red tag",food court,2026-11-17 13:25,img/placeholder/keys.jpg,What colour is the tag?
+lost,Neha Gupta,chargr,my cream chargr,near cafeteria,2026-11-17 14:20,img/placeholder/charger.jpg,
+lost,Diya Tiwari,student id,"student id, white, . MBA printed on it",inside ab7,2026-11-17 15:05,img/placeholder/id_card.jpg,
+found,Nisha Bhardwaj,backpack,ash backpack,academic block 7,2026-11-17 15:30,img/placeholder/backpack.jpg,What is hanging on the zip?
+lost,Rahul Bhardwaj,phone charger,my off white Lenovo phone charger with frayed wire and brick plug,near food court,2026-11-17 18:45,,
+found,Kavya Chaturvedi,bottle,"found navy bottle scratches, handed to security",academic block 7,2026-11-17 18:52,,What mark or sticker is on the bottle?
+lost,Diya Jain,headphones,headphones,kc,2026-11-17 19:15,,
+found,Dev Mishra,id crd,"off white id crd, left on a bench",inside ab 7,2026-11-18 03:06,img/placeholder/id_card.jpg,What colour is the lanyard?
+lost,Aman Saxena,identity card,"lost my navy identity card, MBA printed on it and B.Tech printed on it",ab 8,2026-11-18 08:50,,
+lost,Nisha Chaturvedi,charging cable,"my HP cream charging cable, brick plug",outside reading room,2026-11-18 09:55,img/placeholder/charger.jpg,
+lost,Isha Saxena,identity card,lost my cream identity card with photo of a girl with short hair,Central Library,2026-11-18 10:05,,
+lost,Rohan Thakur,sweatshirt,sweatshirt,inside yamuna hostel,2026-11-18 15:20,,
+lost,Simran Chauhan,calc,"Citizen ash calc, initials written on the back and cover on it",canteen,2026-11-18 16:30,img/placeholder/calculator.jpg,
+lost,Harsh Tiwari,phone charger,lost my jet black phone charger,outside cafeteria,2026-11-18 16:40,img/placeholder/charger.jpg,
+lost,Sahil Singh,chhatri,olive green chhatri with wooden handle,ab1,2026-11-18 18:05,,
+lost,Dev Jain,charging cable,lost my white charging cable frayed wire,outside Auditorium,2026-11-18 19:00,img/placeholder/charger.jpg,
+found,Nikhil Saxena,umbrela,found green umbrela with wooden handle,academic block 1,2026-11-19 01:49,img/placeholder/umbrella.jpg,Is any part broken?
+found,Aarav Bansal,ID card,"off white ID card with photo of a girl with short hair, handed to security",inside Central Library,2026-11-19 03:09,img/placeholder/id_card.jpg,What colour is the lanyard?
+found,Kavya Yadav,type c cable,jet black type c cable,food court,2026-11-19 03:18,img/placeholder/charger.jpg,What brand is the charger?
+found,Diya Agarwal,casio calculator,casio calculator,cafeteria,2026-11-19 03:57,img/placeholder/calculator.jpg,Is there anything written on the back?
+found,Ishaan Gupta,charging cable,"found charging cable, cream, HP. brick plug",outside reading room,2026-11-19 08:18,,What colour is the plug?
+lost,Dev Tiwari,room key,my room key,main entrance,2026-11-19 08:25,,
+found,Ananya Chaturvedi,earbuds,"found a earbuds, white, Noise. only one side",kc ground,2026-11-19 09:39,img/placeholder/earphones.jpg,Which side is working?
+lost,Dev Bansal,steel bottle,jet black steel bottle straw lid,inside seminar hall,2026-11-19 10:30,img/placeholder/water_bottle.jpg,
+found,Meera Singh,jacket,found maroon jacket,outside office,2026-11-19 12:30,img/placeholder/hoodie.jpg,Is there any stain or damage?
+lost,Neha Jain,steel bottle,"lost my steel bottle, black, Borosil. dent near the bottom",near ab3,2026-11-19 13:20,,
+lost,Yash Agarwal,hoodie,"lost my jet black hoodie, white logo on chest and small stain",outside Auditorium,2026-11-19 14:15,img/placeholder/hoodie.jpg,
+found,Shreya Saxena,hoodie,"Wrogn dark red hoodie, college logo and hood strings",near ab7,2026-11-19 14:30,img/placeholder/hoodie.jpg,Is there any stain or damage?
+lost,Tanya Yadav,phone charger,my off white Samsung phone charger with long cable,outside mess,2026-11-19 14:40,,
+lost,Aditya Jain,student id,"lost my white student id, BCA printed on it",mess,2026-11-19 14:55,img/placeholder/id_card.jpg,
+found,Isha Jain,backpack,"found a black backpack, name tag and rain cover, found on the floor",academic block 8,2026-11-19 14:55,img/placeholder/backpack.jpg,What is inside the front pocket?
+lost,Nisha Chauhan,bagpack,"bagpack, ash, American Tourister. keychain on the zip",central library,2026-11-19 15:25,img/placeholder/backpack.jpg,
+lost,Shreya Saxena,band,lost my gray boAt band with charging cable with it,outside Academic Block 12,2026-11-19 15:30,,
+found,Ishaan Dubey,folding umbrella,"red folding umbrella, floral print and wooden handle, left on a bench",cricket pitch,2026-11-19 16:30,,What kind of handle does it have?
+found,Ishaan Dubey,umbrella,"found umbrella, found on the floor",main entrance,2026-11-19 19:45,img/placeholder/umbrella.jpg,What colour is it?
+lost,Aditya Chaturvedi,tws,my dark black tws sticker on the case,Wings,2026-11-20 08:05,,
+lost,Rahul Rathore,adapter,"my Dell black adapter, brick plug",inside cricket pitch,2026-11-20 12:45,,
+lost,Pooja Goswami,chhatri,lost my dark blue chhatri,academic block 8,2026-11-20 14:55,,
+found,Aditya Mishra,earphones,jet black JBL earphones with sticker on the case and case wid scratch,inside Wings,2026-11-20 15:30,,Is there any mark on the case?
+lost,Shreya Tiwari,wrist watch,lost my light grey Casio wrist watch with cracked glass,near seminar hall,2026-11-20 16:00,,
+lost,Pooja Verma,purse,my black purse,inside ab7,2026-11-20 18:40,img/placeholder/wallet.jpg,
+lost,Isha Dubey,GLA ID card,lost my dark blue GLA ID card with MBA printed on it and transparent cover,near D Block Hostel,2026-11-20 19:35,img/placeholder/id_card.jpg,
+found,Vivaan Singh,keys with tag,found dark black keys with tag small teddy keychain,gate,2026-11-20 20:15,img/placeholder/keys.jpg,How many keys are on the ring?
+found,Aditya Rathore,identity card,found a cream identity card with BCA printed on it,near ninad,2026-11-20 21:22,,What colour is the lanyard?
+found,Kabir Singh,smartwatch,dark grey smartwatch cracked glass,inside A Block Hostel,2026-11-20 23:13,,What colour is the strap?
+found,Kunal Bansal,walet,"black walet brown leather, kept with me",academic block 3,2026-11-21 02:30,,What colour is the wallet?
+found,Sneha Jain,umbrela,found sky blue umbrela with wooden handle and floral print,outside ab8,2026-11-21 04:33,img/placeholder/umbrella.jpg,What kind of handle does it have?
+found,Aditi Mishra,student id,dark blue student id MBA printed on it,a block hostel,2026-11-21 13:03,img/placeholder/id_card.jpg,What colour is the lanyard?
+lost,Vivaan Jain,casio calculator,my casio calculator,inside audi,2026-11-21 13:35,img/placeholder/calculator.jpg,
+lost,Vivaan Kapoor,sipper,sipper,cafeteria,2026-11-21 16:25,img/placeholder/water_bottle.jpg,
+lost,Neha Singh,sipper,lost my dark red sipper,academic block 7,2026-11-21 17:35,,
+lost,Yash Jain,charging cable,lost my white charging cable fast charging,library,2026-11-21 18:05,img/placeholder/charger.jpg,
+found,Kunal Jain,chargr,"chargr, white, boAt. fast charging",inside lib,2026-11-21 19:11,img/placeholder/charger.jpg,What colour is the plug?
+found,Pooja Jain,thermos,found maroon Tupperware thermos with keychain on the lid,outside Academic Block 7,2026-11-21 19:53,,What mark or sticker is on the bottle?
+found,Harsh Bansal,charging cable,found a dark black Dell charging cable wid brick plug,G and H Block,2026-11-22 00:18,img/placeholder/charger.jpg,What colour is the plug?
+lost,Ananya Bansal,bag,lost my sky blue bag,main entrance,2026-11-22 08:30,img/placeholder/backpack.jpg,
+lost,Harsh Saxena,earphone case,my white earphone case neckband,inside g and h block,2026-11-22 11:15,img/placeholder/earphones.jpg,
+found,Tarun Gupta,zipper jacket,dark red zipper jacket,academic block 1 (ab1),2026-11-22 12:20,img/placeholder/hoodie.jpg,Is there any stain or damage?
+lost,Diya Agarwal,earbuds,lost my red earbuds,i and j block,2026-11-22 15:05,img/placeholder/earphones.jpg,
+found,Aditya Yadav,ID card,dark blue ID card,near d block hostel,2026-11-22 17:15,img/placeholder/id_card.jpg,What colour is the lanyard?
+found,Ananya Tiwari,id crd,off white id crd with photo of a girl with short hair and blue lanyard,Administrative Block,2026-11-22 17:20,img/placeholder/id_card.jpg,Which course is printed on the card?
+found,Sahil Dubey,charger,"charger, off white, boAt. long cable",academic block 7,2026-11-22 18:15,,"Is the cable damaged or taped, and where?"
+lost,Shreya Saxena,airdopes,my airdopes,near library,2026-11-22 18:50,,
+lost,Rahul Pandey,hoody,"hoody, maroon, Puma. small stain",outside d block hostel,2026-11-22 19:20,img/placeholder/hoodie.jpg,
+found,Nikhil Saxena,airdopes,off white airdopes,library,2026-11-23 05:25,img/placeholder/earphones.jpg,Which side is working?
+lost,Kavya Chauhan,wallet,lost my black wallet with no cash,Academic Block 1 2nd floor,2026-11-23 08:25,img/placeholder/wallet.jpg,
+found,Kabir Thakur,bagpack,sky blue bagpack,Main Gate,2026-11-23 09:45,,What is hanging on the zip?
+lost,Tarun Mishra,water bottle,my steel water bottle sticker on the side,main entrance,2026-11-23 10:20,img/placeholder/water_bottle.jpg,
+lost,Dev Agarwal,id crd,my cream id crd,inside academic block 3,2026-11-23 14:30,img/placeholder/id_card.jpg,
+found,Sneha Dubey,headphones,"headphones, white, boAt. neckband, handed to security",outside g and h block,2026-11-23 16:50,img/placeholder/earphones.jpg,What brand and colour are they?
+found,Isha Thakur,earphone case,"earphone case, handed to security",inside academic block 8,2026-11-23 17:25,,Is there any mark on the case?
+lost,Diya Dubey,identity card,"identity card, navy blue, . MBA printed on it",f block hostel,2026-11-24 09:00,img/placeholder/id_card.jpg,
+lost,Tarun Bansal,casio calculator,"my casio calculator, black, Citizen. cover on it",academic block 7,2026-11-24 09:05,img/placeholder/calculator.jpg,
+found,Diya Chauhan,id card,"found id card, kept wid me",library,2026-11-24 10:00,img/placeholder/id_card.jpg,What colour is the lanyard?
+found,Aarav Mishra,flask,"flask, white, Milton. sticker on the side",D Block Hostel,2026-11-24 10:10,img/placeholder/water_bottle.jpg,What mark or sticker is on the bottle?
+lost,Priya Pandey,flask,"lost my flask, blue, Milton. sports cap",lib,2026-11-24 10:40,,
+lost,Nikhil Dubey,charging cable,"lost my Mi jet black charging cable, fast charging",e block hostel,2026-11-24 10:40,img/placeholder/charger.jpg,
+lost,Tarun Thakur,school bag,"school bag, gray, Skybags. notebooks inside",near food court,2026-11-24 14:30,img/placeholder/backpack.jpg,
+lost,Rohan Jain,hoodie,grey nike hoodie with white logo on chest,outside reading room,2026-11-24 16:00,img/placeholder/hoodie.jpg,
+found,Harsh Chaturvedi,water botle,olive green Milton water botle with scratches,inside Central Library,2026-11-24 16:10,img/placeholder/water_bottle.jpg,What mark or sticker is on the bottle?
+found,Riya Bhardwaj,jacket,"found a gray jacket, nike, white logo",near Central Library,2026-11-24 17:30,img/placeholder/hoodie.jpg,Is there any stain or damage?
+found,Aman Yadav,identity card,identity card,near Central Library,2026-11-24 19:00,,Which course is printed on the card?
+found,Meera Yadav,card holder,found black card holder,yamuna,2026-11-24 20:47,img/placeholder/wallet.jpg,What colour is the wallet?
+found,Aarav Bhardwaj,steel bottle,"Milton sky blue steel bottle, sports cap, handed to security",near admin block,2026-11-24 23:14,img/placeholder/water_bottle.jpg,What colour is the lid?
+found,Aditya Sharma,bag,bag,mess,2026-11-25 01:59,img/placeholder/backpack.jpg,What is inside the front pocket?
+found,Priya Dubey,type c cable,found type c cable,E Block Hostel,2026-11-25 03:42,img/placeholder/charger.jpg,What colour is the plug?
+found,Simran Singh,scientific calculator,"jet black scientific calculator cover on it, found on the floor",near Academic Block 7,2026-11-25 14:00,img/placeholder/calculator.jpg,Is there anything written on the back?

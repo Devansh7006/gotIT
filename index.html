@@ -1,0 +1,2931 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>gotIT — GLA University Lost & Found</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23283618'><path d='M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z'/></svg>">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Caveat, Yellowtail, Playfair Display, Instrument Serif, Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Yellowtail&family=Instrument+Serif:ital@0;1&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <!-- Three.js CDN for Interactive 3D Globe Radar -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <!-- Leaflet.js CDN for GLA Campus Satellite Map -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <!-- Canvas Confetti for Handover Verification Celebration -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+
+  <style>
+    :root {
+      --olive-950: #1a2410;
+      --olive-900: #283618;
+      --olive-800: #384624;
+      --olive-700: #3D4D29;
+      --olive-600: #556B2F;
+      --olive-500: #606C38;
+      --olive-400: #7c8d4e;
+      --olive-200: #CCD5AE;
+      --olive-100: #E9EDC9;
+      --cream-warm: #F7F4EE;
+      --cream-tint: #F3ECE2;
+      --glass-surface: rgba(255, 255, 255, 0.65);
+      --glass-border: rgba(61, 77, 41, 0.15);
+      --glass-shadow: 0 20px 45px -12px rgba(40, 54, 24, 0.12);
+    }
+
+    /* Bitho Luxury Serif - High-End Ligature Typography */
+    @font-face {
+      font-family: 'Bitho';
+      src: url('/static/assets/fonts/bitho-luxury.woff2') format('woff2'),
+           url('/assets/fonts/bitho-luxury.woff2') format('woff2'),
+           url('./assets/fonts/bitho-luxury.woff2') format('woff2'),
+           url('/static/assets/fonts/bitho-luxury.otf') format('opentype'),
+           url('./assets/fonts/bitho-luxury.otf') format('opentype');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--olive-900);
+      background-color: #F6F2EC;
+      background-image: 
+        radial-gradient(circle at 50% 15%, rgba(255, 253, 248, 0.70) 0%, rgba(245, 238, 226, 0.88) 60%),
+        url('/static/assets/cream-texture.jpg'),
+        url('/assets/cream-texture.jpg'),
+        url('./assets/cream-texture.jpg');
+      background-repeat: repeat;
+      background-size: cover;
+      background-attachment: fixed;
+      overflow-x: hidden;
+      margin: 0;
+      padding: 0;
+    }
+
+    .font-bitho {
+      font-family: 'Bitho', 'Playfair Display', Georgia, serif;
+      font-feature-settings: "liga" 1, "dlig" 1;
+      letter-spacing: -0.015em;
+    }
+
+    .font-serif-heading {
+      font-family: 'Bitho', 'Playfair Display', Georgia, serif;
+      font-feature-settings: "liga" 1, "dlig" 1;
+      letter-spacing: -0.015em;
+    }
+
+    .font-display-italic {
+      font-family: 'Bitho', 'Instrument Serif', Georgia, serif;
+      font-feature-settings: "liga" 1, "dlig" 1;
+    }
+
+    /* Tactile Paper Texture Overlay */
+    .paper-grain-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 999;
+      opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    /* Glassmorphism Styles */
+    .glass-pill {
+      background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.75) 0%,
+        rgba(255, 255, 255, 0.45) 45%,
+        rgba(247, 244, 238, 0.50) 100%
+      );
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 
+        0 10px 30px -10px rgba(40, 54, 24, 0.08),
+        0 1px 3px rgba(40, 54, 24, 0.04),
+        inset 0 1px 1px rgba(255, 255, 255, 0.8);
+    }
+
+    .glass-inner-capsule {
+      background: rgba(40, 54, 24, 0.06);
+      border: 1px solid rgba(61, 77, 41, 0.08);
+      box-shadow: inset 0 1px 3px rgba(40, 54, 24, 0.06);
+    }
+
+    .glass-card {
+      background: var(--glass-surface);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+    }
+
+    .btn-olive {
+      background: #283618;
+      color: #F7F4EE;
+      box-shadow: 0 4px 14px rgba(40, 54, 24, 0.22);
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .btn-olive:hover {
+      background: #3D4D29;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(40, 54, 24, 0.3);
+    }
+
+    /* Hanging Kraft Luggage Tag Styling */
+    .hanging-rail-bar {
+      position: relative;
+      height: 6px;
+      background: linear-gradient(180deg, #5c3a21 0%, #2e1c10 50%, #1a1008 100%);
+      border-radius: 4px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25), inset 0 1px 1px rgba(255, 255, 255, 0.2);
+    }
+
+    .hanging-pin {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #f5e6a8, #b38728 55%, #523712 100%);
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.6);
+      margin-bottom: -4px;
+      z-index: 25;
+    }
+
+    .twine-loop {
+      width: 2px;
+      height: 48px;
+      background: repeating-linear-gradient(
+        0deg,
+        #bca88a 0px,
+        #bca88a 4px,
+        #8a7356 4px,
+        #8a7356 8px
+      );
+      box-shadow: 1px 2px 4px rgba(0, 0, 0, 0.22);
+      transform-origin: top center;
+    }
+
+    .kraft-luggage-tag {
+      background-color: #dfcaa7;
+      background-image: 
+        radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.45) 0%, transparent 60%),
+        repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(92, 64, 51, 0.02) 2px, rgba(92, 64, 51, 0.02) 4px);
+      box-shadow: 
+        0 16px 36px -10px rgba(60, 42, 28, 0.28),
+        0 4px 12px rgba(60, 42, 28, 0.12),
+        inset 0 1px 2px rgba(255, 255, 255, 0.6),
+        inset 0 -2px 4px rgba(92, 64, 51, 0.2);
+      clip-path: polygon(
+        22px 0%,
+        calc(100% - 22px) 0%,
+        100% 26px,
+        100% 100%,
+        0% 100%,
+        0% 26px
+      );
+      transform-origin: 50% 12px;
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
+      will-change: transform;
+    }
+
+    @keyframes tagSwayClassicA {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(2.4deg); }
+      50% { transform: rotate(-0.6deg); }
+      75% { transform: rotate(-2.0deg); }
+    }
+    @keyframes tagSwayClassicB {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-2.0deg); }
+      50% { transform: rotate(0.8deg); }
+      75% { transform: rotate(2.2deg); }
+    }
+    @keyframes hoverSwingClassic {
+      0% { transform: rotate(0deg) translateY(-4px) scale(1.02); }
+      20% { transform: rotate(4.8deg) translateY(-5px) scale(1.03); }
+      45% { transform: rotate(-3.5deg) translateY(-4px) scale(1.03); }
+      70% { transform: rotate(1.8deg) translateY(-3px) scale(1.025); }
+      100% { transform: rotate(0.4deg) translateY(-4px) scale(1.025); }
+    }
+
+    .tag-container-1 .kraft-luggage-tag { animation: tagSwayClassicA 5.6s ease-in-out infinite; }
+    .tag-container-2 .kraft-luggage-tag { animation: tagSwayClassicB 6.2s ease-in-out infinite -1.4s; }
+    .tag-container-3 .kraft-luggage-tag { animation: tagSwayClassicA 4.9s ease-in-out infinite -2.8s; }
+    .tag-container-4 .kraft-luggage-tag { animation: tagSwayClassicB 5.8s ease-in-out infinite -3.5s; }
+
+    .tag-item:hover .kraft-luggage-tag {
+      animation: hoverSwingClassic 1.1s cubic-bezier(0.25, 1, 0.5, 1) forwards !important;
+      box-shadow: 
+        0 24px 44px -10px rgba(60, 42, 28, 0.36),
+        0 8px 18px rgba(60, 42, 28, 0.16);
+      z-index: 30;
+    }
+
+    .tag-grommet-ring {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #78521a 40%, #b8860b 80%, #523712 100%);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4), inset 0 1px 2px rgba(255, 255, 255, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .tag-grommet-hole {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #2a1810;
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.8);
+    }
+
+    .stamp-badge-lost {
+      display: inline-block;
+      font-family: 'Plus Jakarta Sans', monospace;
+      font-weight: 800;
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #9a2c27;
+      border: 1.5px solid #9a2c27;
+      padding: 2px 7px;
+      border-radius: 4px;
+      transform: rotate(-3deg);
+      opacity: 0.92;
+    }
+
+    .stamp-badge-found {
+      display: inline-block;
+      font-family: 'Plus Jakarta Sans', monospace;
+      font-weight: 800;
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #1b633e;
+      border: 1.5px solid #1b633e;
+      padding: 2px 7px;
+      border-radius: 4px;
+      transform: rotate(2deg);
+      opacity: 0.92;
+    }
+
+    .stamp-badge-reunited {
+      display: inline-block;
+      font-family: 'Plus Jakarta Sans', monospace;
+      font-weight: 800;
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #1e3a8a;
+      border: 2px solid #1e3a8a;
+      outline: 1px dashed #1e3a8a;
+      outline-offset: -3px;
+      background: rgba(238, 242, 255, 0.7);
+      padding: 3px 8px;
+      border-radius: 4px;
+      transform: rotate(-3deg);
+      box-shadow: 0 2px 6px rgba(30, 58, 138, 0.2);
+    }
+
+    /* Rubber Stamp Slam Animations */
+    @keyframes stampToolSlam {
+      0% { opacity: 0; transform: translate(-50%, -180px) scale(2.6) rotate(-18deg); }
+      25% { opacity: 1; transform: translate(-50%, -70px) scale(1.6) rotate(-10deg); }
+      44% { transform: translate(-50%, 0px) scale(1.0) rotate(-3deg); }
+      50% { transform: translate(-50%, 2px) scale(0.96) rotate(-2deg); }
+      58% { transform: translate(-50%, -14px) scale(1.05) rotate(-1deg); }
+      68% { transform: translate(-50%, -6px) scale(1.02) rotate(-2deg); }
+      82% { opacity: 0.95; transform: translate(-50%, -90px) scale(1.5) rotate(10deg); }
+      100% { opacity: 0; transform: translate(-50%, -200px) scale(2.2) rotate(20deg); }
+    }
+    .stamp-tool-slamming {
+      animation: stampToolSlam 1.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      pointer-events: none;
+      z-index: 50;
+    }
+
+    @keyframes stampCardVibration {
+      0%, 43% { transform: scale(1) translate(0, 0); }
+      45% { transform: scale(0.97) translate(-2px, 3px); }
+      52% { transform: scale(1.01) translate(3px, -2px); }
+      60% { transform: scale(0.99) translate(-1px, 2px); }
+      72% { transform: scale(1.005) translate(1px, -1px); }
+      85%, 100% { transform: scale(1) translate(0, 0); }
+    }
+    .stamp-card-shake {
+      animation: stampCardVibration 1.35s cubic-bezier(0.2, 0.8, 0.3, 1) forwards;
+    }
+
+    @keyframes inkStampPop {
+      0%, 44% { opacity: 0; transform: scale(2.2) rotate(-12deg); filter: blur(6px); }
+      48% { opacity: 1; transform: scale(0.95) rotate(-3.5deg); filter: blur(0px); }
+      56% { transform: scale(1.06) rotate(-3.5deg); }
+      68%, 100% { opacity: 1; transform: scale(1.0) rotate(-3.5deg); }
+    }
+    .ink-stamp-animated {
+      animation: inkStampPop 1.35s cubic-bezier(0.15, 0.9, 0.2, 1.2) forwards;
+    }
+
+    .rubber-stamp-reunited {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 18px;
+      border: 3.5px solid #1e3a8a;
+      outline: 1.5px dashed #1e3a8a;
+      outline-offset: -5px;
+      border-radius: 6px;
+      color: #1e3a8a;
+      background: rgba(238, 242, 255, 0.7);
+      font-family: 'Space Mono', monospace;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      transform: rotate(-3.5deg);
+      box-shadow: inset 0 0 8px rgba(30, 58, 138, 0.25), 0 2px 6px rgba(30, 58, 138, 0.2);
+    }
+
+    /* Thermal Receipt Printer Mechanical Styles */
+    .dotted-leader {
+      border-bottom: 1.5px dotted rgba(28, 25, 23, 0.45);
+      margin-bottom: 3px;
+    }
+
+    .receipt-sawtooth-bottom {
+      background-color: #FAF8F5;
+      background-image: 
+        linear-gradient(135deg, #FAF8F5 33.333%, transparent 33.333%), 
+        linear-gradient(225deg, #FAF8F5 33.333%, transparent 33.333%);
+      background-size: 10px 10px;
+      background-repeat: repeat-x;
+      background-position: 0 0;
+      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.25));
+    }
+
+    @keyframes thermalReceiptFeed {
+      0% { transform: translateY(-98%); opacity: 0.1; }
+      12% { transform: translateY(-80%); opacity: 1; }
+      26% { transform: translateY(-62%); }
+      42% { transform: translateY(-44%); }
+      58% { transform: translateY(-26%); }
+      74% { transform: translateY(-10%); }
+      88% { transform: translateY(-1.5%); }
+      95% { transform: translateY(3px); }
+      100% { transform: translateY(0); opacity: 1; }
+    }
+
+    .receipt-feed-animation {
+      animation: thermalReceiptFeed 2.95s cubic-bezier(0.18, 0.89, 0.32, 1.08) forwards;
+      will-change: transform;
+    }
+
+    .tag-ruled-row {
+      border-bottom: 1px dashed rgba(92, 64, 51, 0.32);
+      padding: 3.5px 0;
+    }
+
+    /* Leaflet popup styling */
+    .leaflet-popup-content-wrapper {
+      background: #F7F4EE !important;
+      border: 1px solid rgba(61, 77, 41, 0.25) !important;
+      border-radius: 16px !important;
+      box-shadow: 0 16px 36px rgba(40, 54, 24, 0.2) !important;
+      color: #283618 !important;
+      font-family: 'Plus Jakarta Sans', sans-serif !important;
+    }
+    .leaflet-popup-tip {
+      background: #F7F4EE !important;
+    }
+
+    /* Custom Toast */
+    #toastContainer {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+    .toast-msg {
+      pointer-events: auto;
+      padding: 10px 16px;
+      border-radius: 14px;
+      font-size: 12px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.15);
+      animation: slideInUp 0.3s ease;
+    }
+    @keyframes slideInUp {
+      from { transform: translateY(20px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+  </style>
+</head>
+<body class="selection:bg-[#3D4D29] selection:text-[#F7F4EE] relative min-h-screen">
+
+  <!-- Tactile Paper Grain Overlay -->
+  <div class="paper-grain-overlay"></div>
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer"></div>
+
+  <!-- Top Floating Minimalist Frosted Pill Navbar -->
+  <header class="fixed top-4 left-0 right-0 z-50 flex justify-center px-4">
+    <nav class="glass-pill rounded-full px-4 sm:px-6 py-2.5 flex items-center justify-between w-full max-w-5xl transition-all duration-300">
+      
+      <!-- Brand Logo Mark: gotIT (Left Aligned) -->
+      <div class="flex items-center justify-start">
+        <a href="#dashboard" onclick="setDashboardTab('all'); return false;" class="flex items-center gap-2 group">
+          <div class="w-8 h-8 rounded-full bg-[#283618] flex items-center justify-center text-[#F7F4EE] shadow-sm group-hover:rotate-12 transition-transform duration-300">
+            <svg class="w-4 h-4 fill-current text-[#CCD5AE]" viewBox="0 0 24 24">
+              <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L12 22L9.6 9.6L12 2Z" />
+            </svg>
+          </div>
+          <div class="flex items-baseline">
+            <span class="font-serif-heading font-bold text-xl tracking-tight text-[#283618]">gotIT</span>
+            <span class="text-[#556B2F] font-bold text-lg leading-none ml-0.5">*</span>
+          </div>
+        </a>
+      </div>
+
+      <!-- Center Links: Dead Centered in Grid -->
+      <div class="flex items-center justify-center">
+        <div class="glass-inner-capsule flex items-center gap-1 sm:gap-1.5 p-1 rounded-full whitespace-nowrap overflow-x-auto max-w-[500px]">
+          <button onclick="scrollToRadar()" id="navLinkMap" class="nav-pill-btn px-3 py-1.5 rounded-full text-xs font-semibold text-[#283618] hover:bg-white/90 hover:shadow-xs transition-all flex items-center gap-1.5 cursor-pointer">
+            <i data-lucide="map" class="w-3.5 h-3.5 text-[#3D4D29]"></i>
+            <span class="hidden sm:inline">Campus Map</span>
+          </button>
+
+          <button onclick="setDashboardTab('all')" id="navLinkAll" class="nav-pill-btn px-3 py-1.5 rounded-full text-xs font-semibold text-[#283618] hover:bg-white/90 hover:shadow-xs transition-all flex items-center gap-1 cursor-pointer">
+            <span>All</span>
+            <span class="text-[10px] bg-[#283618]/10 text-[#283618] font-bold px-1.5 py-0.2 rounded-full" id="navCountAll">150</span>
+          </button>
+
+          <button onclick="setDashboardTab('lost')" id="navLinkLost" class="nav-pill-btn px-3 py-1.5 rounded-full text-xs font-semibold text-[#283618] hover:bg-white/90 hover:shadow-xs transition-all flex items-center gap-1.5 cursor-pointer">
+            <span class="w-2 h-2 rounded-full bg-amber-600"></span>
+            <span>Lost</span>
+            <span class="text-[10px] bg-amber-100 text-amber-900 font-bold px-1.5 py-0.2 rounded-full" id="navCountLost">75</span>
+          </button>
+
+          <button onclick="setDashboardTab('found')" id="navLinkFound" class="nav-pill-btn px-3 py-1.5 rounded-full text-xs font-semibold text-[#283618] hover:bg-white/90 hover:shadow-xs transition-all flex items-center gap-1.5 cursor-pointer">
+            <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+            <span>Found</span>
+            <span class="text-[10px] bg-emerald-100 text-emerald-900 font-bold px-1.5 py-0.2 rounded-full" id="navCountFound">75</span>
+          </button>
+
+          <button onclick="setDashboardTab('mine')" id="navLinkMine" class="nav-pill-btn px-3 py-1.5 rounded-full text-xs font-semibold text-[#283618] hover:bg-white/90 hover:shadow-xs transition-all flex items-center gap-1.5 cursor-pointer">
+            <i data-lucide="user" class="w-3 h-3 text-[#283618]"></i>
+            <span>My Reports</span>
+            <span class="text-[10px] bg-[#3D4D29]/15 text-[#283618] font-bold px-1.5 py-0.2 rounded-full hidden sm:inline" id="navCountMine">0</span>
+          </button>
+
+          <button onclick="setDashboardTab('reunited')" id="navLinkReunited" class="nav-pill-btn px-3 py-1.5 rounded-full text-xs font-semibold text-[#283618] hover:bg-white/90 hover:shadow-xs transition-all flex items-center gap-1.5 cursor-pointer">
+            <span class="w-2 h-2 rounded-full bg-[#556B2F]"></span>
+            <span>Reunited</span>
+            <span class="text-[10px] bg-emerald-100 text-emerald-900 font-bold px-1.5 py-0.2 rounded-full" id="navCountReunited">0</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Right Column: User Auth & Notifications -->
+      <div class="flex items-center justify-end gap-2">
+        <!-- Notification Bell -->
+        <button id="notifBellBtn" onclick="toggleNotificationsDrawer()" class="relative p-2 rounded-full hover:bg-white/80 text-[#283618] transition-colors cursor-pointer" title="Notifications">
+          <i data-lucide="bell" class="w-4 h-4"></i>
+          <span id="notifCountBadge" class="hidden absolute top-1 right-1 w-2.5 h-2.5 bg-red-600 rounded-full border-2 border-white"></span>
+        </button>
+
+        <!-- User Profile Pill -->
+        <div id="userCapsuleContainer">
+          <button onclick="showAuthModal()" id="btnLoginTrigger" class="px-3.5 py-1.5 rounded-full bg-[#283618] hover:bg-[#3D4D29] text-[#F7F4EE] text-xs font-bold transition-all shadow-xs cursor-pointer">
+            Sign In / PIN
+          </button>
+          
+          <div id="userProfileChip" class="hidden items-center gap-2 pl-2 border-l border-[#3D4D29]/20">
+            <div class="text-right leading-none hidden sm:block">
+              <div id="userProfileName" class="text-xs font-bold text-[#283618]">Student</div>
+              <div id="userProfileHandle" class="text-[10px] text-[#556B2F]">@user</div>
+            </div>
+            <button onclick="handleLogout()" title="Logout" class="p-1.5 rounded-full hover:bg-red-50 text-red-700 transition-colors cursor-pointer">
+              <i data-lucide="log-out" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </nav>
+  </header>
+
+  <!-- Hero Main Section -->
+  <main class="relative pt-32 pb-16 md:pt-40 md:pb-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <!-- Editorial Typography Intro Header -->
+    <div class="text-center max-w-4xl mx-auto mb-10 md:mb-14">
+      
+      <!-- Main Headline: "Lost it on campus? Consider it gotIT." -->
+      <h1 class="font-serif-heading text-4xl sm:text-6xl md:text-7xl lg:text-[80px] font-normal tracking-tight text-[#283618] leading-[1.06] mb-6">
+        Lost it on campus? <br class="hidden sm:inline" />
+        <span class="font-display-italic italic font-normal text-[#3D4D29] relative inline-block">
+          Consider it gotIT.
+          <!-- Organic Hand-Drawn Olive Underline -->
+          <svg class="absolute -bottom-2.5 left-0 w-full text-[#606C38]/40" height="9" viewBox="0 0 400 9" fill="none" preserveAspectRatio="none">
+            <path d="M2 7C120 2 280 2 398 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+        </span>
+      </h1>
+
+      <!-- Subtitle -->
+      <p class="text-base sm:text-lg md:text-xl text-[#556B2F] max-w-2xl mx-auto font-normal leading-relaxed mb-9">
+        gotIT pairs lost GLA University campus items with real-time finder reports before lunch. Multi-factor TF-IDF text, color &amp; location zone matching, 30-second claims, and live property archives.
+      </p>
+
+      <!-- Dual Call to Action Buttons -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-4 mb-6">
+        <button onclick="openReportModal('lost')" class="w-full sm:w-auto px-7 py-3.5 rounded-full btn-olive font-semibold text-sm tracking-wide flex items-center justify-center gap-2 shadow-sm cursor-pointer">
+          <span>I Lost An Item →</span>
+        </button>
+        <button onclick="openReportModal('found')" class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-white hover:bg-[#F7F4EE] text-[#283618] border border-[#3D4D29]/20 font-semibold text-sm tracking-wide flex items-center justify-center gap-2 shadow-xs cursor-pointer">
+          <span>I've Found An Item</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- ========================================================
+         CAMPUS VISUALIZER: GLA SATELLITE MAP & 3D RADAR SECTION
+         ======================================================== -->
+    <section id="campusRadarSection" class="mt-20 relative rounded-3xl bg-gradient-to-b from-[#080d19] via-[#0d1629] to-[#080d19] text-white p-6 sm:p-8 lg:p-10 border border-cyan-500/25 shadow-2xl shadow-cyan-950/40 overflow-hidden">
+      
+      <!-- Ambient Glows -->
+      <div class="absolute top-1/2 right-1/4 -translate-y-1/2 w-[550px] h-[550px] rounded-full bg-cyan-500/10 blur-[130px] pointer-events-none"></div>
+      <div class="absolute bottom-0 left-1/4 w-[400px] h-[400px] rounded-full bg-blue-600/10 blur-[110px] pointer-events-none"></div>
+
+      <!-- Mode Selector / Controls Header -->
+      <div class="relative z-20 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6 border-b border-cyan-500/20 pb-4">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-ping"></span>
+            <span class="text-xs font-mono tracking-widest text-cyan-400 uppercase">GLA University Campus Radar</span>
+          </div>
+          <h2 class="text-xl sm:text-2xl font-serif-heading font-normal text-white mt-0.5">
+            Real-Time Campus Geolocation &amp; Insights
+          </h2>
+        </div>
+
+        <!-- View Switcher -->
+        <div class="flex items-center gap-2 bg-slate-900/80 p-1 rounded-full border border-cyan-500/30">
+          <button id="btnViewSatellite" onclick="switchVisualizerMode('satellite')" 
+                  class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-cyan-500 text-slate-950 transition-all flex items-center gap-1.5">
+            <i data-lucide="satellite" class="w-3.5 h-3.5"></i>
+            <span>GLA Satellite Map</span>
+          </button>
+          <button id="btnViewGlobe" onclick="switchVisualizerMode('globe')" 
+                  class="px-3.5 py-1.5 rounded-full text-xs font-semibold text-slate-300 hover:text-white transition-all flex items-center gap-1.5">
+            <i data-lucide="globe" class="w-3.5 h-3.5"></i>
+            <span>3D Radar</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Visualizer Container 1: GLA Satellite Leaflet Map -->
+      <div id="satelliteMapWrapper" class="relative w-full h-[540px] rounded-2xl overflow-hidden border border-cyan-500/20">
+        <div id="campusMap" class="absolute inset-0 w-full h-full z-0"></div>
+
+        <!-- Satellite Map Controls Bar -->
+        <div class="absolute top-4 left-4 z-20 flex items-center gap-2">
+          <select id="mapFilterType" onchange="loadMapReports()" class="px-3 py-1.5 rounded-full text-xs font-bold bg-slate-900/90 text-cyan-300 border border-cyan-500/40 backdrop-blur-md">
+            <option value="">All Open Reports (Lost + Found)</option>
+            <option value="lost">Lost Only (Red Pins)</option>
+            <option value="found">Found Only (Green Pins)</option>
+          </select>
+          <button onclick="locateUser()" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-900/90 text-slate-200 border border-cyan-500/40 hover:text-cyan-300 flex items-center gap-1 backdrop-blur-md">
+            <i data-lucide="crosshair" class="w-3 h-3 text-cyan-400"></i>
+            <span>Locate Me</span>
+          </button>
+        </div>
+
+        <!-- Hotspot Insights Panel Overlay -->
+        <div class="absolute bottom-4 left-4 z-20 glass-card bg-slate-950/85 backdrop-blur-xl border border-cyan-500/30 text-white p-4 rounded-xl shadow-2xl max-w-xs hidden md:block">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold text-cyan-300 uppercase tracking-wider flex items-center gap-1">
+              <i data-lucide="flame" class="w-3.5 h-3.5 text-amber-400"></i>
+              <span>Campus Hotspots</span>
+            </span>
+            <span class="text-[9px] text-slate-400">Click zone to fly</span>
+          </div>
+          <div class="space-y-2 text-xs">
+            <div>
+              <span class="text-[10px] text-slate-400 font-bold block mb-0.5">Top Lost Categories:</span>
+              <div id="hotspotCategoriesList" class="flex flex-wrap gap-1">
+                <span class="text-[11px] text-slate-300">Loading...</span>
+              </div>
+            </div>
+            <div>
+              <span class="text-[10px] text-slate-400 font-bold block mb-0.5">Top Hotspot Zones:</span>
+              <div id="hotspotZonesList" class="space-y-1">
+                <!-- Injected dynamically -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Legend Overlay -->
+        <div class="absolute top-4 right-4 z-20 glass-card bg-slate-950/80 backdrop-blur-md border border-cyan-500/30 text-white p-2.5 rounded-xl text-[11px] space-y-1 hidden sm:block">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-red-500"></span>
+            <span>Lost Item Pin</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+            <span>Found Item Pin</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-cyan-400"></span>
+            <span>GLA Campus Zone</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Visualizer Container 2: 3D Three.js Globe Radar -->
+      <div id="globeCanvasWrapper" class="hidden relative w-full h-[540px] rounded-2xl overflow-hidden border border-cyan-500/20">
+        <div id="globeCanvasContainer" class="w-full h-full relative flex items-center justify-center cursor-grab active:cursor-grabbing select-none">
+          <canvas id="globeCanvas"></canvas>
+        </div>
+        <div id="globeHubTooltip" class="absolute bottom-4 right-4 z-20 glass-card bg-slate-900/90 backdrop-blur-xl border border-cyan-500/30 text-white p-3.5 rounded-xl shadow-2xl transition-all duration-300 opacity-0 pointer-events-none max-w-xs">
+          <div class="flex items-center gap-2 mb-1">
+            <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
+            <span id="tooltipHubName" class="text-xs font-bold text-cyan-300">Central Library Hub</span>
+          </div>
+          <div id="tooltipHubDetails" class="text-[11px] text-slate-300 leading-tight">
+            Click to focus zone and view live active property tags.
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ========================================================
+         HOW DOES gotIT HELP YOU? (3-STEP TROOV FLOW)
+         ======================================================== -->
+    <section class="mt-28 pt-12 pb-6 border-t border-[#3D4D29]/15">
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <h2 class="font-serif-heading text-3xl sm:text-5xl text-[#283618] uppercase tracking-wider font-bold mb-3">
+          HOW DOES gotIT HELP YOU?
+        </h2>
+        <p class="text-sm sm:text-base text-[#556B2F] font-normal">
+          A seamless 3-step campus reunification workflow
+        </p>
+      </div>
+
+      <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-4 relative mb-14 px-4">
+        
+        <!-- Step 1 -->
+        <div class="flex flex-col items-center text-center relative group">
+          <div class="w-24 h-24 rounded-3xl bg-white shadow-xl shadow-[#283618]/10 border border-[#3D4D29]/10 flex items-center justify-center mb-6 group-hover:-translate-y-1.5 transition-transform duration-300">
+            <div class="w-12 h-12 rounded-2xl bg-[#283618]/8 flex items-center justify-center text-[#283618]">
+              <i data-lucide="clipboard-list" class="w-7 h-7 text-[#3D4D29]"></i>
+            </div>
+          </div>
+          <h3 class="font-bold text-base sm:text-lg text-[#283618] mb-3">1. Report In 30 Seconds</h3>
+          <p class="text-xs sm:text-sm text-[#556B2F] leading-relaxed max-w-xs">
+            Describe what you lost or found. Our multi-factor text &amp; color engine normalizes descriptions and scores matches automatically.
+          </p>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="flex flex-col items-center text-center relative group">
+          <div class="w-24 h-24 rounded-3xl bg-white shadow-xl shadow-[#283618]/10 border border-[#3D4D29]/10 flex items-center justify-center mb-6 group-hover:-translate-y-1.5 transition-transform duration-300">
+            <div class="w-12 h-12 rounded-2xl bg-[#283618]/8 flex items-center justify-center text-[#283618]">
+              <i data-lucide="shield-check" class="w-7 h-7 text-[#3D4D29]"></i>
+            </div>
+          </div>
+          <h3 class="font-bold text-base sm:text-lg text-[#283618] mb-3">2. Answer Security Question</h3>
+          <p class="text-xs sm:text-sm text-[#556B2F] leading-relaxed max-w-xs">
+            Found items feature private verification questions (e.g. sticker on cover, brand details). Answering accurately unlocks the direct chat.
+          </p>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="flex flex-col items-center text-center group">
+          <div class="w-24 h-24 rounded-3xl bg-white shadow-xl shadow-[#283618]/10 border border-[#3D4D29]/10 flex items-center justify-center mb-6 group-hover:-translate-y-1.5 transition-transform duration-300">
+            <div class="w-12 h-12 rounded-2xl bg-[#283618]/8 flex items-center justify-center text-[#283618]">
+              <i data-lucide="key-round" class="w-7 h-7 text-[#3D4D29]"></i>
+            </div>
+          </div>
+          <h3 class="font-bold text-base sm:text-lg text-[#283618] mb-3">3. Meet &amp; Verify With OTP</h3>
+          <p class="text-xs sm:text-sm text-[#556B2F] leading-relaxed max-w-xs">
+            Meet at a designated campus zone (e.g. Central Library). Verify handover with a secure 6-digit OTP to permanently log the completion.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================================================
+         CAMPUS PROPERTY REGISTRY & ARCHIVE DOSSIER
+         ======================================================== -->
+    <section id="dashboard" class="mt-20 pt-10 border-t border-[#3D4D29]/15">
+      
+      <!-- Distinct Archive Control Header with Live Campus Metrics -->
+      <div class="max-w-6xl mx-auto px-4 mb-8">
+        <div class="p-6 md:p-8 rounded-3xl glass-card flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 shadow-sm border border-[#3D4D29]/15">
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EAE3D2] border border-[#3D4D29]/20 text-[#283618] text-[11px] font-mono font-bold tracking-wider uppercase mb-3">
+              <span class="w-2 h-2 rounded-full bg-[#606C38] animate-pulse"></span>
+              <span id="dashboardTotalReportsText">Live Campus Ledger · 150 Reports</span>
+            </div>
+            <h2 class="font-serif-heading text-2xl sm:text-3xl md:text-4xl text-[#283618] font-bold tracking-tight">
+              Campus Property Registry
+            </h2>
+            <p class="text-xs sm:text-sm text-[#556B2F] font-normal max-w-xl mt-1.5 leading-relaxed">
+              Every item is tracked as an authenticated archival kraft tag with multi-factor TF-IDF scoring, zero-photo privacy protection, and a 6-stage verification workflow.
+            </p>
+          </div>
+
+          <!-- Live Trust & Efficiency Metrics -->
+          <div class="grid grid-cols-3 gap-3 w-full lg:w-auto">
+            <div class="p-3.5 rounded-2xl bg-white/70 border border-[#3D4D29]/10 text-center min-w-[100px]">
+              <div class="text-base sm:text-lg font-bold font-mono text-[#283618]">94.2%</div>
+              <div class="text-[10px] uppercase font-semibold text-[#606C38] tracking-wider mt-0.5">Match Rate</div>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-white/70 border border-[#3D4D29]/10 text-center min-w-[100px]">
+              <div class="text-base sm:text-lg font-bold font-mono text-[#283618]">&lt; 4h</div>
+              <div class="text-[10px] uppercase font-semibold text-[#606C38] tracking-wider mt-0.5">Median Window</div>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-white/70 border border-[#3D4D29]/10 text-center min-w-[100px]">
+              <div class="text-base sm:text-lg font-bold font-mono text-[#283618]">Zero</div>
+              <div class="text-[10px] uppercase font-semibold text-[#606C38] tracking-wider mt-0.5">Photo Leak</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filter Tabs & Live Search Bar -->
+      <div class="max-w-6xl mx-auto px-4 mb-8">
+        <div class="flex flex-col md:flex-row items-center justify-between gap-4 p-2 rounded-2xl glass-card">
+          
+          <!-- Category Tabs -->
+          <div class="flex items-center gap-1.5 overflow-x-auto w-full md:w-auto pb-1 md:pb-0" id="filterTabsContainer">
+            <button onclick="setDashboardTab('all')" id="tabAll" class="filter-tab active px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#283618] text-[#F7F4EE] transition-all whitespace-nowrap">
+              All Campus Items (150)
+            </button>
+            <button onclick="setDashboardTab('lost')" id="tabLost" class="filter-tab px-3.5 py-1.5 rounded-full text-xs font-semibold text-[#3D4D29] hover:bg-white/80 transition-all whitespace-nowrap">
+              Lost (75)
+            </button>
+            <button onclick="setDashboardTab('found')" id="tabFound" class="filter-tab px-3.5 py-1.5 rounded-full text-xs font-semibold text-[#3D4D29] hover:bg-white/80 transition-all whitespace-nowrap">
+              Found (75)
+            </button>
+            <button onclick="setDashboardTab('mine')" id="tabMine" class="filter-tab px-3.5 py-1.5 rounded-full text-xs font-semibold text-[#3D4D29] hover:bg-white/80 transition-all whitespace-nowrap">
+              My Reports
+            </button>
+            <button onclick="setDashboardTab('reunited')" id="tabReunited" class="filter-tab px-3.5 py-1.5 rounded-full text-xs font-semibold text-[#3D4D29] hover:bg-white/80 transition-all whitespace-nowrap">
+              Reunited (<span id="reunitedCountDisplay">0</span>)
+            </button>
+          </div>
+
+          <!-- Live Debounced Search Box -->
+          <div class="relative w-full md:w-72">
+            <i data-lucide="search" class="w-3.5 h-3.5 text-[#556B2F] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input type="text" id="tagSearchInput" oninput="handleTagSearchInput()" placeholder="Search description, brand, zone..." 
+                   class="w-full pl-9 pr-3 py-1.5 text-xs rounded-full bg-white/90 border border-[#3D4D29]/20 text-[#283618] placeholder-[#556B2F]/60 focus:outline-none focus:border-[#283618] transition-all shadow-xs" />
+          </div>
+
+        </div>
+
+        <!-- Category Quick Pills -->
+        <div class="flex items-center gap-1.5 mt-3 overflow-x-auto pb-1 text-[11px]" id="categoryFilterPills">
+          <button onclick="filterByCategory('')" class="category-pill active px-2.5 py-0.5 rounded-full bg-[#283618] text-[#F7F4EE] font-bold whitespace-nowrap">All</button>
+          <button onclick="filterByCategory('id_card')" class="category-pill px-2.5 py-0.5 rounded-full bg-white/80 text-[#3D4D29] font-medium hover:bg-white whitespace-nowrap">ID Cards</button>
+          <button onclick="filterByCategory('water_bottle')" class="category-pill px-2.5 py-0.5 rounded-full bg-white/80 text-[#3D4D29] font-medium hover:bg-white whitespace-nowrap">Water Bottles</button>
+          <button onclick="filterByCategory('charger')" class="category-pill px-2.5 py-0.5 rounded-full bg-white/80 text-[#3D4D29] font-medium hover:bg-white whitespace-nowrap">Chargers</button>
+          <button onclick="filterByCategory('earphones')" class="category-pill px-2.5 py-0.5 rounded-full bg-white/80 text-[#3D4D29] font-medium hover:bg-white whitespace-nowrap">Earphones / TWS</button>
+          <button onclick="filterByCategory('backpack')" class="category-pill px-2.5 py-0.5 rounded-full bg-white/80 text-[#3D4D29] font-medium hover:bg-white whitespace-nowrap">Backpacks</button>
+          <button onclick="filterByCategory('hoodie')" class="category-pill px-2.5 py-0.5 rounded-full bg-white/80 text-[#3D4D29] font-medium hover:bg-white whitespace-nowrap">Hoodies</button>
+          <button onclick="filterByCategory('calculator')" class="category-pill px-2.5 py-0.5 rounded-full bg-white/80 text-[#3D4D29] font-medium hover:bg-white whitespace-nowrap">Calculators</button>
+          <button onclick="filterByCategory('keys')" class="category-pill px-2.5 py-0.5 rounded-full bg-white/80 text-[#3D4D29] font-medium hover:bg-white whitespace-nowrap">Keys</button>
+          <button onclick="filterByCategory('wallet')" class="category-pill px-2.5 py-0.5 rounded-full bg-white/80 text-[#3D4D29] font-medium hover:bg-white whitespace-nowrap">Wallets</button>
+        </div>
+
+        <!-- Pagination & Results Count Bar -->
+        <div class="flex items-center justify-between mt-3 text-xs text-[#556B2F] px-1">
+          <span id="resultsCountText">Loading campus property tags...</span>
+          <div id="paginationControls" class="flex items-center gap-1.5">
+            <button onclick="changePage(-1)" id="btnPrevPage" class="px-2.5 py-1 rounded-md border border-[#3D4D29]/20 text-[#283618] hover:bg-white/80 text-[11px] font-semibold transition-all">← Prev</button>
+            <span id="pageIndicator" class="font-mono text-[11px]">Page 1 / 1</span>
+            <button onclick="changePage(1)" id="btnNextPage" class="px-2.5 py-1 rounded-md border border-[#3D4D29]/20 text-[#283618] hover:bg-white/80 text-[11px] font-semibold transition-all">Next →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hanging Rail Bar -->
+      <div class="max-w-6xl mx-auto px-4 mb-8">
+        <div class="hanging-rail-bar w-full">
+          <div class="absolute -left-2 -top-1 w-4 h-5 bg-[#3d271d] rounded-sm shadow-md"></div>
+          <div class="absolute -right-2 -top-1 w-4 h-5 bg-[#3d271d] rounded-sm shadow-md"></div>
+        </div>
+      </div>
+
+      <!-- Dynamic Hanging Kraft Tags Grid -->
+      <div id="hangingTagsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-y-16 gap-x-8 max-w-6xl mx-auto px-4 pt-2 pb-16">
+        <!-- Injected dynamically from backend API -->
+      </div>
+
+    </section>
+
+    <!-- Footer -->
+    <footer class="mt-28 pt-8 pb-12 border-t border-[#3D4D29]/15 flex flex-col sm:flex-row items-center justify-between text-xs text-[#556B2F] gap-4">
+      <div class="flex items-center gap-2.5">
+        <div class="w-6 h-6 rounded-full bg-[#283618] flex items-center justify-center text-[#F7F4EE] shadow-xs">
+          <svg class="w-3.5 h-3.5 text-[#F7F4EE]" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"/>
+          </svg>
+        </div>
+        <span class="font-serif-heading text-base font-bold tracking-tight text-[#283618]">gotIT<span class="text-[#556B2F] ml-0.5">*</span></span>
+        <span class="text-[#556B2F]/40">&middot;</span>
+        <span class="text-[#556B2F]">GLA University Lost and Found, Reinvented.</span>
+      </div>
+      <div class="flex items-center gap-4 text-[#556B2F]">
+        <span>&copy; 2026 gotIT · GLA University Mathura.</span>
+        <span class="text-[#556B2F]/40">&middot;</span>
+        <a href="#dashboard" onclick="window.scrollTo({top:0, behavior:'smooth'}); return false;" class="hover:text-[#283618] font-medium transition-colors flex items-center gap-1">Back to top ↑</a>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- ========================================================
+       MODAL 1: REPORT ITEM MODAL (SUB-30 SECOND FORM, NO PHOTOS)
+       ======================================================== -->
+  <div id="reportModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#283618]/50 backdrop-blur-md opacity-0 pointer-events-none transition-opacity duration-300">
+    <div class="kraft-luggage-tag max-w-lg w-full rounded-2xl p-6 sm:p-8 relative shadow-2xl scale-95 transition-transform duration-300 border-2 border-[#8c602d]" id="reportModalContent">
+      <button onclick="closeReportModal()" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-[#283618]/10 hover:bg-[#283618]/20 text-[#283618] flex items-center justify-center font-bold transition-colors">
+        ✕
+      </button>
+
+      <div class="flex items-center gap-2 mb-3">
+        <span id="modalStampBadge" class="stamp-badge-lost">[ REPORT LOST ]</span>
+        <span class="text-[10px] font-mono tracking-widest uppercase text-[#5c4033]">GLA Campus Property Archive</span>
+      </div>
+
+      <h3 id="modalTitle" class="font-serif-heading text-2xl text-[#283618] font-normal mb-1">
+        Report a Lost Item
+      </h3>
+      <p class="text-xs text-[#5c4033] mb-4">
+        No photo needed. Multi-factor TF-IDF text &amp; color engine matches campus inventory instantly.
+      </p>
+
+      <form id="reportItemForm" onsubmit="handleReportSubmit(event)" class="space-y-3">
+        <input type="hidden" id="reportType" value="lost" />
+        <input type="hidden" id="reportLat" />
+        <input type="hidden" id="reportLng" />
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-[#5c4033] mb-1">Your Name</label>
+            <input type="text" id="reportName" required placeholder="e.g. Rahul Sharma" class="w-full px-3 py-2 text-xs rounded-lg bg-white/90 border border-[#5c4033]/30 text-[#283618] focus:outline-none focus:border-[#283618]" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-[#5c4033] mb-1">Item Category (Free Text)</label>
+            <input type="text" id="reportCategory" required list="categoryDatalist" placeholder="e.g. water bottle, hoodie, id card..." class="w-full px-3 py-2 text-xs rounded-lg bg-white/90 border border-[#5c4033]/30 text-[#283618] focus:outline-none focus:border-[#283618]" />
+            <datalist id="categoryDatalist">
+              <option value="ID Card / Badge">
+              <option value="Water Bottle / Sipper">
+              <option value="Charger / Adapter">
+              <option value="Earphones / AirPods / TWS">
+              <option value="Backpack / Bag">
+              <option value="Hoodie / Jacket">
+              <option value="Scientific Calculator">
+              <option value="Umbrella / Chhatri">
+              <option value="Room Keys / Keychain">
+              <option value="Wallet / Purse">
+              <option value="Watch">
+            </datalist>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-bold uppercase tracking-wider text-[#5c4033] mb-1">Description (Color, Brand, Distinctive Marks)</label>
+          <textarea id="reportDescription" rows="2" required placeholder="e.g. Navy blue Borosil bottle with a scratch on cap..." class="w-full px-3 py-2 text-xs rounded-lg bg-white/90 border border-[#5c4033]/30 text-[#283618] focus:outline-none focus:border-[#283618]"></textarea>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label class="text-[11px] font-bold uppercase tracking-wider text-[#5c4033]" id="locationLabel">Expected Location</label>
+              <button type="button" onclick="openMapPicker()" class="text-[10px] text-[#283618] font-bold hover:underline flex items-center gap-0.5">
+                <i data-lucide="map-pin" class="w-3 h-3"></i> Pick on Map
+              </button>
+            </div>
+            <input type="text" id="reportLocation" list="zonesDatalist" placeholder="e.g. Central Library, Canteen..." class="w-full px-3 py-2 text-xs rounded-lg bg-white/90 border border-[#5c4033]/30 text-[#283618] focus:outline-none focus:border-[#283618]" />
+            <datalist id="zonesDatalist"></datalist>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-[#5c4033] mb-1">Event Time</label>
+            <input type="text" id="reportTime" placeholder="e.g. yesterday 4 pm, today morning..." class="w-full px-3 py-2 text-xs rounded-lg bg-white/90 border border-[#5c4033]/30 text-[#283618] focus:outline-none focus:border-[#283618]" />
+          </div>
+        </div>
+
+        <!-- Verification question (required for FOUND reports) -->
+        <div id="foundQuestionGroup" class="hidden">
+          <label class="block text-[11px] font-bold uppercase tracking-wider text-[#1b633e] mb-1">
+            Security Verification Question (Found Items Only)
+          </label>
+          <input type="text" id="reportQuestion" placeholder="e.g. What sticker is on the back? / What initials are etched?" 
+                 class="w-full px-3 py-2 text-xs rounded-lg bg-white/95 border-2 border-[#1b633e]/40 text-[#283618] focus:outline-none focus:border-[#1b633e]" />
+          <span class="text-[10px] text-[#556B2F] block mt-0.5">The claimant must answer this correctly before arranging meeting.</span>
+        </div>
+
+        <div class="pt-3 flex items-center justify-end gap-3">
+          <button type="button" onclick="closeReportModal()" class="px-4 py-2 text-xs font-semibold text-[#5c4033] hover:text-[#283618] transition-colors">
+            Cancel
+          </button>
+          <button type="submit" id="btnSubmitReport" class="px-6 py-2.5 rounded-full bg-[#283618] hover:bg-[#3D4D29] text-[#F7F4EE] text-xs font-bold tracking-wide shadow-md transition-all">
+            Submit &amp; Match Now →
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       MODAL 2: MAP LOCATION PICKER MODAL
+       ======================================================== -->
+  <div id="mapPickerModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#283618]/60 backdrop-blur-md opacity-0 pointer-events-none transition-opacity duration-300">
+    <div class="glass-card max-w-2xl w-full rounded-3xl p-6 relative shadow-2xl flex flex-col scale-95 transition-transform duration-300" id="mapPickerModalContent">
+      <div class="flex items-center justify-between mb-3">
+        <div class="flex items-center gap-2">
+          <i data-lucide="map-pin" class="w-4 h-4 text-[#283618]"></i>
+          <h3 class="font-bold text-sm text-[#283618]">Pick Exact Location on GLA Campus</h3>
+        </div>
+        <button onclick="closeMapPicker()" class="p-1.5 rounded-full hover:bg-black/10 text-[#283618]">✕</button>
+      </div>
+      <p class="text-xs text-[#556B2F] mb-3">
+        Click or tap on the map to set coordinates. The system resolves the nearest campus zone.
+      </p>
+      <div class="w-full h-80 rounded-xl overflow-hidden relative border border-[#3D4D29]/20 mb-3">
+        <div id="pickerMap" class="w-full h-full"></div>
+      </div>
+      <div class="flex items-center justify-between pt-2">
+        <span id="pickerResolvedZone" class="text-xs font-bold text-[#283618]">Click map to select</span>
+        <button onclick="confirmMapPick()" class="px-5 py-2 rounded-full bg-[#283618] hover:bg-[#3D4D29] text-[#F7F4EE] text-xs font-bold shadow-md">
+          Use This Spot
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       MODAL 3: MATCH RESULTS CELEBRATION DRAWER
+       ======================================================== -->
+  <div id="matchResultsModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#283618]/50 backdrop-blur-md opacity-0 pointer-events-none transition-opacity duration-300">
+    <div class="glass-card max-w-lg w-full rounded-3xl p-6 relative shadow-2xl scale-95 transition-transform duration-300" id="matchResultsModalContent">
+      <button onclick="closeMatchResultsModal()" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-[#283618]/10 text-[#283618] flex items-center justify-center font-bold">
+        ✕
+      </button>
+      <div class="flex items-center gap-2 mb-2">
+        <span class="w-2.5 h-2.5 rounded-full bg-emerald-600 animate-ping"></span>
+        <span class="text-[10px] font-mono tracking-widest uppercase text-[#556B2F]">Instant Algorithmic Match</span>
+      </div>
+      <h3 id="matchModalTitle" class="font-serif-heading text-2xl text-[#283618] font-normal mb-3">
+        Report Saved &amp; Analyzed
+      </h3>
+      <div id="matchModalBody" class="space-y-3 mb-4 max-h-80 overflow-y-auto pr-1">
+        <!-- Injected dynamically -->
+      </div>
+      <button onclick="closeMatchResultsModal()" class="w-full py-2.5 rounded-full bg-[#283618] hover:bg-[#3D4D29] text-[#F7F4EE] text-xs font-bold shadow-md">
+        View All Archive Tags
+      </button>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       MODAL 3B: THERMAL RECEIPT PRINTER MODAL
+       ======================================================== -->
+  <div id="receiptPrinterModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-md opacity-0 pointer-events-none transition-opacity duration-300 overflow-y-auto">
+    <div class="relative w-full max-w-md my-8 flex flex-col items-center">
+      
+      <!-- Top Control Bar -->
+      <div class="flex items-center justify-between w-full max-w-[340px] sm:max-w-[370px] mb-3 px-2">
+        <div className="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-red-600 animate-ping inline-block mr-1.5"></span>
+          <span class="text-[11px] font-mono font-bold tracking-wider uppercase text-[#E9EDC9]">
+            Thermal Receipt Dispenser
+          </span>
+        </div>
+
+        <button onclick="closeReceiptPrinterModal()" class="p-1.5 rounded-full bg-white/10 hover:bg-white/20 text-[#F7F4EE] transition-all">
+          ✕
+        </button>
+      </div>
+
+      <!-- Thermal Printer Hardware Mouth -->
+      <div class="w-full max-w-[340px] sm:max-w-[370px] z-30">
+        <div class="relative bg-gradient-to-b from-[#222720] via-[#161a15] to-[#0d100c] rounded-t-2xl px-5 pt-3.5 pb-2 shadow-2xl border-t border-x border-[#384624]/60">
+          <div class="flex items-center justify-between border-b border-white/10 pb-2 mb-2">
+            <span class="text-[9px] font-mono tracking-widest text-[#CCD5AE] font-bold uppercase">
+              GLA* THERMAL-PRINT MK-IV
+            </span>
+            <div class="flex items-center gap-1.5">
+              <span id="receiptLedText" class="text-[8px] font-mono uppercase text-[#CCD5AE]/70">READY</span>
+              <span id="receiptLedDot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            </div>
+          </div>
+          <div class="relative h-4 bg-[#080a07] rounded-sm shadow-inner border border-black/80 flex items-center justify-center overflow-hidden">
+            <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-b from-[#4a5840] to-transparent opacity-80"></div>
+            <div class="w-full h-1 bg-black/90"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Emerging Thermal Paper Container -->
+      <div class="relative w-full max-w-[325px] sm:max-w-[350px] overflow-hidden -mt-1 z-20">
+        <div id="receiptPaperFeedWrapper" class="receipt-feed-animation">
+          <div id="receiptPaperContent" class="bg-[#FAF8F5] text-[#1c1917] px-6 pt-5 pb-7 shadow-2xl relative select-text border-x border-[#e2dcd2] font-mono text-[11px] leading-relaxed">
+            <!-- Dynamic receipt body inserted here -->
+          </div>
+          <div class="receipt-sawtooth-bottom w-full h-3"></div>
+        </div>
+      </div>
+
+      <!-- Bottom Action Controls -->
+      <div id="receiptControls" class="w-full max-w-[340px] sm:max-w-[370px] mt-4 flex flex-col gap-2">
+        <div class="flex items-center gap-2">
+          <button onclick="reprintCurrentReceipt()" class="flex-1 py-2 px-3 rounded-xl bg-[#283618] hover:bg-[#3D4D29] text-[#F7F4EE] text-xs font-mono font-bold uppercase tracking-wider flex items-center justify-center gap-1.5 transition-all shadow-md">
+            <span>Re-print ↺</span>
+          </button>
+          <button onclick="window.print()" class="flex-1 py-2 px-3 rounded-xl bg-white hover:bg-[#F7F4EE] text-[#283618] border border-[#3D4D29]/25 text-xs font-mono font-bold uppercase tracking-wider flex items-center justify-center gap-1.5 transition-all shadow-sm">
+            <span>Save / Print</span>
+          </button>
+        </div>
+        <button id="btnReceiptMatches" onclick="closeReceiptPrinterModal()" class="w-full py-2.5 px-4 rounded-xl bg-[#EAE3D2] hover:bg-[#D8CCA8] text-[#283618] text-xs font-mono font-bold uppercase tracking-wider transition-all shadow-sm">
+          Done · Return to Campus Registry
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ========================================================
+       MODAL 4: CLAIM LIFECYCLE MODAL (VERIFICATION, CHAT, MEETING, OTP)
+       ======================================================== -->
+  <div id="claimModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#283618]/60 backdrop-blur-md opacity-0 pointer-events-none transition-opacity duration-300">
+    <div class="glass-card max-w-2xl w-full rounded-3xl p-6 sm:p-8 relative shadow-2xl flex flex-col scale-95 transition-transform duration-300 max-h-[92vh] overflow-y-auto" id="claimModalContent">
+      <button onclick="closeClaimModal()" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-[#283618]/10 hover:bg-[#283618]/20 text-[#283618] flex items-center justify-center font-bold">
+        ✕
+      </button>
+
+      <div class="flex items-center gap-2 mb-1">
+        <span id="claimStatusBadge" class="stamp-badge-reunited text-[10px] px-2.5 py-0.5">[ CLAIM IN PROGRESS ]</span>
+        <span id="claimIdDisplay" class="text-[10px] font-mono text-[#556B2F]">CLAIM #0</span>
+      </div>
+
+      <h3 id="claimItemHeadline" class="font-serif-heading text-2xl text-[#283618] font-normal mb-3">
+        Claim Handover Portal
+      </h3>
+
+      <!-- Step Progress Bar -->
+      <div class="grid grid-cols-4 gap-2 mb-5 text-center text-[10px] font-bold">
+        <div id="step1Indicator" class="py-1.5 rounded-lg bg-[#283618] text-white">1. Question</div>
+        <div id="step2Indicator" class="py-1.5 rounded-lg bg-black/5 text-[#556B2F]">2. Approval</div>
+        <div id="step3Indicator" class="py-1.5 rounded-lg bg-black/5 text-[#556B2F]">3. Chat &amp; Spot</div>
+        <div id="step4Indicator" class="py-1.5 rounded-lg bg-black/5 text-[#556B2F]">4. OTP Verify</div>
+      </div>
+
+      <!-- State 1: Answer Verification Question -->
+      <div id="claimStageAnswer" class="space-y-3">
+        <div class="p-3.5 bg-amber-50 border border-amber-200 rounded-xl">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-amber-900 block mb-1">Security Question from Finder:</span>
+          <p id="claimQuestionText" class="text-xs font-medium text-amber-950 italic">"What is on the back?"</p>
+        </div>
+        <div>
+          <label class="block text-[11px] font-bold uppercase tracking-wider text-[#5c4033] mb-1">Your Answer:</label>
+          <textarea id="claimAnswerInput" rows="2" placeholder="Answer accurately to prove ownership..." 
+                    class="w-full px-3 py-2 text-xs rounded-xl bg-white border border-[#3D4D29]/25 text-[#283618] focus:outline-none focus:border-[#283618]"></textarea>
+        </div>
+        <button onclick="submitClaimAnswer()" class="w-full py-2.5 rounded-full bg-[#283618] hover:bg-[#3D4D29] text-[#F7F4EE] text-xs font-bold shadow-md">
+          Submit Answer to Finder
+        </button>
+      </div>
+
+      <!-- State 2: Finder Review (Decide Approve / Reject) -->
+      <div id="claimStageDecision" class="hidden space-y-3">
+        <div class="p-3.5 bg-blue-50 border border-blue-200 rounded-xl">
+          <span class="text-[10px] font-bold uppercase text-blue-900 block mb-1">Claimant's Answer:</span>
+          <p id="claimSubmittedAnswerDisplay" class="text-xs text-blue-950 font-medium"></p>
+        </div>
+        <div class="flex items-center gap-3">
+          <button onclick="submitClaimDecision(true)" class="flex-1 py-2.5 rounded-full bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold shadow-md">
+            ✓ Approve Claim
+          </button>
+          <button onclick="submitClaimDecision(false)" class="flex-1 py-2.5 rounded-full bg-red-700 hover:bg-red-800 text-white text-xs font-bold shadow-md">
+            ✕ Reject Claim
+          </button>
+        </div>
+      </div>
+
+      <!-- State 3: Chat & Meeting Selection -->
+      <div id="claimStageChatAndMeeting" class="hidden space-y-4">
+        <!-- Mini Chat Box -->
+        <div class="border border-[#3D4D29]/20 rounded-xl p-3 bg-white/70">
+          <div class="flex items-center justify-between mb-2 pb-1.5 border-b border-[#3D4D29]/10">
+            <span class="text-xs font-bold text-[#283618] flex items-center gap-1">
+              <i data-lucide="message-square" class="w-3.5 h-3.5"></i> Direct Handover Chat
+            </span>
+            <span class="text-[10px] text-[#556B2F]">Safe campus messaging</span>
+          </div>
+          <div id="chatMessagesBox" class="h-40 overflow-y-auto space-y-2 text-xs pr-1 mb-2">
+            <!-- Messages injected -->
+          </div>
+          <div class="flex gap-2">
+            <input type="text" id="chatInputText" placeholder="Type a message..." class="flex-1 px-3 py-1.5 text-xs rounded-xl bg-white border border-[#3D4D29]/20 text-[#283618] focus:outline-none" />
+            <button onclick="sendChatMessage()" class="px-4 py-1.5 rounded-xl bg-[#283618] text-white text-xs font-bold">Send</button>
+          </div>
+        </div>
+
+        <!-- Meeting Location Picker -->
+        <div class="p-3.5 bg-[#EAE3D2]/70 border border-[#3D4D29]/20 rounded-xl space-y-2">
+          <span class="text-xs font-bold text-[#283618] block">Select GLA Campus Handover Spot:</span>
+          <div class="flex gap-2">
+            <select id="meetingZoneSelect" class="flex-1 px-3 py-1.5 text-xs rounded-xl bg-white border border-[#3D4D29]/20 text-[#283618]">
+              <!-- Filled from zones -->
+            </select>
+            <button onclick="submitMeetingLocation()" class="px-4 py-1.5 rounded-xl bg-[#283618] text-white text-xs font-bold">
+              Confirm Spot
+            </button>
+          </div>
+          <div id="currentMeetingInfo" class="text-[11px] text-[#556B2F] italic"></div>
+        </div>
+
+        <!-- OTP Trigger -->
+        <div class="p-3.5 bg-emerald-50 border border-emerald-200 rounded-xl flex items-center justify-between">
+          <div>
+            <span class="text-xs font-bold text-emerald-950 block">Meet In Person to Verify</span>
+            <span class="text-[10px] text-emerald-800">Generate a one-time passcode for secure handover.</span>
+          </div>
+          <button onclick="requestIssueOtp()" class="px-4 py-2 rounded-full bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold shadow-sm">
+            Generate 6-Digit OTP
+          </button>
+        </div>
+      </div>
+
+      <!-- State 4: OTP Verification & Completion -->
+      <div id="claimStageOtp" class="hidden space-y-3">
+        <div id="otpDisplaySection" class="p-4 bg-emerald-50 border border-emerald-300 rounded-xl text-center">
+          <span class="text-[10px] font-bold uppercase tracking-widest text-emerald-900 block mb-1">Your 6-Digit Handover OTP:</span>
+          <div id="otpCodeNumber" class="text-3xl font-mono font-bold tracking-widest text-emerald-900 mb-1">------</div>
+          <span class="text-[10px] text-emerald-700 block">Show this OTP to finder at campus meeting spot.</span>
+        </div>
+
+        <div class="p-4 bg-white border border-[#3D4D29]/20 rounded-xl text-center">
+          <span class="text-xs font-bold text-[#283618] block mb-2">Finder: Enter OTP from Claimant</span>
+          <div class="flex justify-center gap-2 mb-3">
+            <input type="text" id="otpVerifyInput" maxlength="6" placeholder="123456" 
+                   class="w-44 text-center font-mono text-xl tracking-widest py-2 rounded-xl border-2 border-[#283618]/30 focus:border-[#283618] focus:outline-none" />
+          </div>
+          <button onclick="verifyClaimOtp()" class="w-full py-2.5 rounded-full bg-[#283618] hover:bg-[#3D4D29] text-white text-xs font-bold uppercase tracking-wider shadow-md">
+            Verify &amp; Complete Handover ✓
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ========================================================
+       MODAL 5: AUTHENTICATION MODAL (PIN LOGIN & REGISTER)
+       ======================================================== -->
+  <div id="authModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#283618]/60 backdrop-blur-md opacity-0 pointer-events-none transition-opacity duration-300">
+    <div class="glass-card max-w-sm w-full rounded-3xl p-6 relative shadow-2xl scale-95 transition-transform duration-300" id="authModalContent">
+      <button onclick="hideAuthModal()" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-[#283618]/10 text-[#283618] flex items-center justify-center font-bold">
+        ✕
+      </button>
+
+      <div class="flex items-center gap-2 mb-2">
+        <div class="w-6 h-6 rounded-full bg-[#283618] flex items-center justify-center text-[#F7F4EE]">
+          <i data-lucide="shield" class="w-3.5 h-3.5"></i>
+        </div>
+        <span class="text-xs font-bold text-[#283618] uppercase tracking-wider">GLA Campus Portal</span>
+      </div>
+
+      <!-- Login View -->
+      <div id="authLoginBox">
+        <h3 class="font-serif-heading text-2xl text-[#283618] font-normal mb-1">Student &amp; Faculty Login</h3>
+        <p class="text-xs text-[#556B2F] mb-4">Enter your username and 4-digit PIN.</p>
+
+        <form onsubmit="handleLoginSubmit(event)" class="space-y-3">
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-[#5c4033] mb-1">Username</label>
+            <input type="text" id="loginUsername" required placeholder="e.g. goyal" 
+                   class="w-full px-3 py-2 text-xs rounded-xl bg-white border border-[#3D4D29]/20 text-[#283618] focus:outline-none focus:border-[#283618]" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-[#5c4033] mb-1">4-Digit PIN</label>
+            <input type="password" id="loginPin" required maxlength="4" placeholder="••••" 
+                   class="w-full px-3 py-2 text-center text-sm font-mono tracking-widest rounded-xl bg-white border border-[#3D4D29]/20 text-[#283618] focus:outline-none focus:border-[#283618]" />
+          </div>
+          <button type="submit" class="w-full py-2.5 rounded-full bg-[#283618] hover:bg-[#3D4D29] text-[#F7F4EE] text-xs font-bold uppercase tracking-wider shadow-md">
+            Sign In →
+          </button>
+        </form>
+
+        <div class="mt-4 pt-3 border-t border-[#3D4D29]/15 flex items-center justify-between text-xs text-[#556B2F]">
+          <span>New student?</span>
+          <button onclick="toggleAuthView('register')" class="font-bold text-[#283618] hover:underline">
+            Register Account
+          </button>
+        </div>
+      </div>
+
+      <!-- Register View -->
+      <div id="authRegisterBox" class="hidden">
+        <h3 class="font-serif-heading text-2xl text-[#283618] font-normal mb-1">Create Campus Profile</h3>
+        <p class="text-xs text-[#556B2F] mb-4">Instant sign-up with simple 4-digit PIN.</p>
+
+        <form onsubmit="handleRegisterSubmit(event)" class="space-y-3">
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-[#5c4033] mb-1">Full Name</label>
+            <input type="text" id="regFullName" required placeholder="e.g. Rahul Sharma" 
+                   class="w-full px-3 py-2 text-xs rounded-xl bg-white border border-[#3D4D29]/20 text-[#283618] focus:outline-none focus:border-[#283618]" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-[#5c4033] mb-1">Choose Username</label>
+            <input type="text" id="regUsernameInput" required placeholder="e.g. rahul_sharma" 
+                   class="w-full px-3 py-2 text-xs rounded-xl bg-white border border-[#3D4D29]/20 text-[#283618] focus:outline-none focus:border-[#283618]" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-[#5c4033] mb-1">Set 4-Digit PIN</label>
+            <input type="password" id="regPinInput" required maxlength="4" placeholder="••••" 
+                   class="w-full px-3 py-2 text-center text-sm font-mono tracking-widest rounded-xl bg-white border border-[#3D4D29]/20 text-[#283618] focus:outline-none focus:border-[#283618]" />
+          </div>
+          <button type="submit" class="w-full py-2.5 rounded-full bg-[#283618] hover:bg-[#3D4D29] text-[#F7F4EE] text-xs font-bold uppercase tracking-wider shadow-md">
+            Create Profile →
+          </button>
+        </form>
+
+        <div class="mt-4 pt-3 border-t border-[#3D4D29]/15 flex items-center justify-between text-xs text-[#556B2F]">
+          <span>Already registered?</span>
+          <button onclick="toggleAuthView('login')" class="font-bold text-[#283618] hover:underline">
+            Back to Login
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ========================================================
+       DRAWER: NOTIFICATIONS SLIDE-OVER
+       ======================================================== -->
+  <div id="notificationsDrawer" class="fixed inset-0 z-50 flex justify-end bg-black/40 backdrop-blur-xs opacity-0 pointer-events-none transition-opacity duration-300">
+    <div class="w-full max-w-sm bg-[#F6F2EC] h-full shadow-2xl p-6 flex flex-col transform translate-x-full transition-transform duration-300 border-l border-[#3D4D29]/20" id="notificationsDrawerContent">
+      <div class="flex items-center justify-between pb-3 border-b border-[#3D4D29]/15 mb-4">
+        <div class="flex items-center gap-2">
+          <i data-lucide="bell" class="w-4 h-4 text-[#283618]"></i>
+          <h3 class="font-bold text-sm text-[#283618]">Campus Alerts &amp; Pings</h3>
+        </div>
+        <button onclick="toggleNotificationsDrawer()" class="p-1.5 rounded-full hover:bg-black/10 text-[#283618]">✕</button>
+      </div>
+      <div id="notificationsList" class="flex-1 overflow-y-auto space-y-2.5 pr-1">
+        <div class="text-xs text-[#556B2F] text-center py-8">Loading notifications...</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       MODAL 6: PING LOST OWNER CONFIRMATION MODAL
+       ======================================================== -->
+  <div id="pingModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#283618]/50 backdrop-blur-md opacity-0 pointer-events-none transition-opacity duration-300">
+    <div class="glass-card max-w-sm w-full rounded-3xl p-6 relative shadow-2xl scale-95 transition-transform duration-300" id="pingModalContent">
+      <h3 class="font-serif-heading text-xl text-[#283618] font-bold mb-2">Ping Potential Owner</h3>
+      <p id="pingModalText" class="text-xs text-[#556B2F] mb-4">Send an alert to the student who reported this lost item?</p>
+      <div class="flex items-center justify-end gap-2">
+        <button onclick="closePingModal()" class="px-4 py-2 text-xs font-semibold text-[#556B2F]">Cancel</button>
+        <button id="btnConfirmPing" class="px-5 py-2 rounded-full bg-[#283618] text-white text-xs font-bold">Send Ping Alert</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       APPLICATION JAVASCRIPT & BACKEND INTEGRATION
+       ======================================================== -->
+  <script>
+    // State Management
+    const AppState = {
+      user: null,
+      zones: [],
+      hotspots: null,
+      currentDashboardTab: 'all', // 'all', 'lost', 'found', 'mine', 'reunited'
+      currentCategoryFilter: '',
+      currentSearchQuery: '',
+      currentPage: 1,
+      itemsPerPage: 9,
+      activeReports: [],
+      filteredReports: [],
+      reunitedReports: [],
+      currentClaim: null,
+      pickerMarker: null,
+      pickerCallback: null,
+      searchTimer: null
+    };
+
+    // Helper: Toast Notifications
+    function toast(msg, type = 'info') {
+      const c = document.getElementById('toastContainer');
+      const d = document.createElement('div');
+      const bg = type === 'error' ? 'bg-red-800 text-white' : (type === 'success' ? 'bg-emerald-800 text-white' : 'bg-[#283618] text-[#F7F4EE]');
+      d.className = `toast-msg ${bg}`;
+      d.innerHTML = `<span>${msg}</span>`;
+      c.appendChild(d);
+      setTimeout(() => {
+        d.style.opacity = '0';
+        d.style.transform = 'translateY(10px)';
+        d.style.transition = 'all 0.3s ease';
+        setTimeout(() => d.remove(), 300);
+      }, 3500);
+    }
+
+    // Helper: Unified API Fetch Wrapper
+    const API_BASE = (window.location.protocol === 'file:' || (window.location.port !== '8000')) ? 'http://127.0.0.1:8000' : '';
+
+    async function api(path, options = {}) {
+      options.credentials = 'include';
+      const fullUrl = path.startsWith('http') ? path : (API_BASE + path);
+      if (options.body && typeof options.body === 'object') {
+        options.headers = { 'Content-Type': 'application/json', ...(options.headers || {}) };
+        options.body = JSON.stringify(options.body);
+      }
+      const res = await fetch(fullUrl, options);
+      if (res.status === 401) {
+        AppState.user = null;
+        updateUserUI();
+        throw new Error('Please sign in with username and PIN');
+      }
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        throw new Error(data.detail || data.message || `Request failed (${res.status})`);
+      }
+      return data;
+    }
+
+    // Auth Initialization & Handlers
+    async function checkAuth() {
+      try {
+        const u = await api('/auth/me');
+        AppState.user = u;
+      } catch (e) {
+        AppState.user = null;
+      }
+      updateUserUI();
+    }
+
+    function updateUserUI() {
+      const btnLogin = document.getElementById('btnLoginTrigger');
+      const userChip = document.getElementById('userProfileChip');
+      const nameDisp = document.getElementById('userProfileName');
+      const handleDisp = document.getElementById('userProfileHandle');
+      const reportName = document.getElementById('reportName');
+
+      if (AppState.user) {
+        if (btnLogin) btnLogin.classList.add('hidden');
+        if (userChip) {
+          userChip.classList.remove('hidden');
+          userChip.classList.add('flex');
+        }
+        if (nameDisp) nameDisp.textContent = AppState.user.name;
+        if (handleDisp) handleDisp.textContent = `@${AppState.user.username}`;
+        if (reportName) reportName.value = AppState.user.name;
+        loadNotifications();
+      } else {
+        if (btnLogin) btnLogin.classList.remove('hidden');
+        if (userChip) {
+          userChip.classList.add('hidden');
+          userChip.classList.remove('flex');
+        }
+      }
+    }
+
+    function showAuthModal() {
+      const m = document.getElementById('authModal');
+      const c = document.getElementById('authModalContent');
+      m.classList.remove('opacity-0', 'pointer-events-none');
+      c.classList.remove('scale-95');
+      c.classList.add('scale-100');
+    }
+
+    function hideAuthModal() {
+      const m = document.getElementById('authModal');
+      const c = document.getElementById('authModalContent');
+      m.classList.add('opacity-0', 'pointer-events-none');
+      c.classList.remove('scale-100');
+      c.classList.add('scale-95');
+    }
+
+    function toggleAuthView(view) {
+      document.getElementById('authLoginBox').classList.toggle('hidden', view !== 'login');
+      document.getElementById('authRegisterBox').classList.toggle('hidden', view !== 'register');
+    }
+
+    async function handleLoginSubmit(e) {
+      e.preventDefault();
+      const username = document.getElementById('loginUsername').value.trim();
+      const pin = document.getElementById('loginPin').value.trim();
+      try {
+        const res = await api('/auth/login', {
+          method: 'POST',
+          body: { username, pin }
+        });
+        AppState.user = res.user;
+        updateUserUI();
+        hideAuthModal();
+        toast(`Welcome back, ${res.user.name}!`, 'success');
+        refreshAllData();
+      } catch (err) {
+        toast(err.message, 'error');
+      }
+    }
+
+    async function handleRegisterSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('regFullName').value.trim();
+      const username = document.getElementById('regUsernameInput').value.trim();
+      const pin = document.getElementById('regPinInput').value.trim();
+      try {
+        const res = await api('/auth/register', {
+          method: 'POST',
+          body: { name, username, pin }
+        });
+        AppState.user = res.user;
+        updateUserUI();
+        hideAuthModal();
+        toast(`Profile created! Welcome, ${res.user.name}`, 'success');
+        refreshAllData();
+      } catch (err) {
+        toast(err.message, 'error');
+      }
+    }
+
+    async function handleLogout() {
+      try {
+        await api('/auth/logout', { method: 'POST' });
+      } catch (e) {}
+      AppState.user = null;
+      updateUserUI();
+      toast('Signed out successfully.');
+      refreshAllData();
+    }
+
+    // Load Zones from /api/zones
+    async function loadZones() {
+      try {
+        const data = await api('/api/zones');
+        AppState.zones = data.zones || [];
+        
+        // Populate Datalists & Selectors
+        const list = document.getElementById('zonesDatalist');
+        const select = document.getElementById('meetingZoneSelect');
+        if (list) list.innerHTML = AppState.zones.map(z => `<option value="${z.name}">`).join('');
+        if (select) select.innerHTML = AppState.zones.map(z => `<option value="${z.id}">${z.name}</option>`).join('');
+      } catch (e) {
+        console.warn('Failed to load zones:', e);
+      }
+    }
+
+    // Load Hotspots Insights
+    async function loadHotspotStats() {
+      try {
+        const h = await api('/api/stats/hotspots');
+        AppState.hotspots = h;
+
+        // Categories
+        const catBox = document.getElementById('hotspotCategoriesList');
+        if (catBox && h.top_categories) {
+          catBox.innerHTML = h.top_categories.map(c => 
+            `<span class="px-2 py-0.5 rounded-full bg-cyan-950/80 border border-cyan-500/40 text-[10px] text-cyan-300 font-semibold">${c.category} (${c.count})</span>`
+          ).join('');
+        }
+
+        // Zones
+        const zoneBox = document.getElementById('hotspotZonesList');
+        if (zoneBox && h.top_zones) {
+          zoneBox.innerHTML = h.top_zones.map(z => 
+            `<button onclick="flyToMapZone(${z.lat}, ${z.lng})" class="w-full text-left px-2 py-1 rounded-lg hover:bg-white/10 flex items-center justify-between text-[11px] text-slate-200 transition-colors">
+              <span>📍 ${z.name}</span>
+              <span class="font-bold text-amber-400 font-mono">${z.count} items</span>
+            </button>`
+          ).join('');
+        }
+      } catch (e) {
+        console.warn('Failed to load hotspot stats:', e);
+      }
+    }
+
+    // ==========================================
+    // LEAFLET GLA CAMPUS SATELLITE MAP
+    // ==========================================
+    let campusMapInstance = null;
+    let campusMarkersLayer = null;
+
+    function initCampusMap() {
+      const container = document.getElementById('campusMap');
+      if (!container || campusMapInstance) return;
+
+      // GLA University Mathura Coordinates
+      const center = [27.6056, 77.5935];
+      const bounds = [
+        [27.6015, 77.5890], // southwest
+        [27.6095, 77.6040]  // northeast
+      ];
+
+      campusMapInstance = L.map('campusMap', {
+        center: center,
+        zoom: 17,
+        minZoom: 16,
+        maxZoom: 19,
+        maxBounds: bounds,
+        maxBoundsViscosity: 1.0
+      });
+
+      // Esri Satellite Base Layer
+      const esriSatellite = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+        attribution: 'Imagery © Esri',
+        maxZoom: 19
+      }).addTo(campusMapInstance);
+
+      // OpenStreetMap Alternative Layer
+      const osm = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '© OpenStreetMap contributors',
+        maxZoom: 19
+      });
+
+      L.control.layers({ 'Esri Satellite': esriSatellite, 'Street Map': osm }, null, { position: 'topright' }).addTo(campusMapInstance);
+
+      campusMarkersLayer = L.layerGroup().addTo(campusMapInstance);
+
+      // Add Zone Labels
+      if (AppState.zones.length > 0) {
+        AppState.zones.forEach(z => {
+          if (z.lat && z.lng) {
+            const icon = L.divIcon({
+              className: 'zone-label-icon',
+              html: `<div style="background: rgba(13,22,41,0.85); color: #67e8f9; border: 1px solid #06b6d4; padding: 2px 6px; border-radius: 6px; font-size: 10px; font-weight: bold; white-space: nowrap; box-shadow: 0 4px 10px rgba(0,0,0,0.5);">${z.name}</div>`,
+              iconAnchor: [20, 10]
+            });
+            L.marker([z.lat, z.lng], { icon: icon }).addTo(campusMapInstance);
+          }
+        });
+      }
+
+      loadMapReports();
+    }
+
+    async function loadMapReports() {
+      if (!campusMapInstance || !campusMarkersLayer) return;
+      campusMarkersLayer.clearLayers();
+
+      const filterType = document.getElementById('mapFilterType')?.value || '';
+
+      try {
+        const [lostList, foundList] = await Promise.all([
+          api('/api/reports/all?type=lost&status=open&limit=150'),
+          api('/api/reports/all?type=found&status=open&limit=150')
+        ]);
+
+        const allReports = [];
+        if (filterType !== 'found') allReports.push(...lostList);
+        if (filterType !== 'lost') allReports.push(...foundList);
+
+        allReports.forEach(r => {
+          let lat = r.lat;
+          let lng = r.lng;
+          if (!lat || !lng) {
+            const z = AppState.zones.find(zone => zone.id === r.zone_id);
+            if (z) {
+              // Add slight 15m jitter
+              lat = z.lat + (Math.random() - 0.5) * 0.00028;
+              lng = z.lng + (Math.random() - 0.5) * 0.00028;
+            }
+          }
+          if (!lat || !lng) return;
+
+          const isLost = r.type === 'lost';
+          const pinColor = isLost ? '#ef4444' : '#10b981';
+          const marker = L.circleMarker([lat, lng], {
+            radius: 7,
+            fillColor: pinColor,
+            color: '#ffffff',
+            weight: 2,
+            opacity: 1,
+            fillOpacity: 0.95
+          }).addTo(campusMarkersLayer);
+
+          // Google Maps Directions Walking URL
+          const gmapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}&travelmode=walking`;
+
+          const popupContent = `
+            <div style="min-width: 200px; padding: 4px;">
+              <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom: 4px;">
+                <span style="font-size: 10px; font-weight: 800; text-transform: uppercase; color: ${pinColor};">[ ${r.type.toUpperCase()} ]</span>
+                <span style="font-size: 10px; font-family: monospace; color: #5c4033;">#${r.id}</span>
+              </div>
+              <h4 style="font-size: 13px; font-weight: bold; margin: 0 0 4px 0; color: #283618;">${r.category_raw}</h4>
+              <p style="font-size: 11px; margin: 0 0 6px 0; color: #556B2F; line-height: 1.3;">${r.description_raw}</p>
+              <div style="font-size: 10px; color: #6b4c2b; margin-bottom: 8px;">
+                <div><strong>Location:</strong> ${r.location_text || 'Campus Zone'}</div>
+                <div><strong>Reported by:</strong> ${r.person_name}</div>
+              </div>
+              <a href="${gmapsUrl}" target="_blank" rel="noopener noreferrer" 
+                 style="display: inline-block; width: 100%; text-align: center; background: #283618; color: #F7F4EE; padding: 5px 10px; border-radius: 8px; font-size: 11px; font-weight: bold; text-decoration: none;">
+                📍 Open Walking Directions ↗
+              </a>
+            </div>
+          `;
+          marker.bindPopup(popupContent);
+        });
+      } catch (err) {
+        console.warn('Failed to load map markers:', err);
+      }
+    }
+
+    function flyToMapZone(lat, lng) {
+      if (!campusMapInstance) return;
+      campusMapInstance.flyTo([lat, lng], 18, { animate: true, duration: 1.2 });
+      scrollToRadar();
+    }
+
+    function locateUser() {
+      if (!navigator.geolocation) {
+        toast('Geolocation not supported by browser', 'error');
+        return;
+      }
+      navigator.geolocation.getCurrentPosition(
+        pos => {
+          const lat = pos.coords.latitude;
+          const lng = pos.coords.longitude;
+          if (campusMapInstance) {
+            campusMapInstance.flyTo([lat, lng], 18);
+            L.circleMarker([lat, lng], { radius: 8, fillColor: '#06b6d4', color: '#fff', weight: 2 }).addTo(campusMapInstance)
+              .bindPopup('<b>You are here</b>').openPopup();
+          }
+        },
+        () => toast('Unable to retrieve location', 'error')
+      );
+    }
+
+    function switchVisualizerMode(mode) {
+      const satWrapper = document.getElementById('satelliteMapWrapper');
+      const globeWrapper = document.getElementById('globeCanvasWrapper');
+      const btnSat = document.getElementById('btnViewSatellite');
+      const btnGlobe = document.getElementById('btnViewGlobe');
+
+      if (mode === 'satellite') {
+        satWrapper.classList.remove('hidden');
+        globeWrapper.classList.add('hidden');
+        btnSat.className = 'px-3.5 py-1.5 rounded-full text-xs font-bold bg-cyan-500 text-slate-950 transition-all flex items-center gap-1.5';
+        btnGlobe.className = 'px-3.5 py-1.5 rounded-full text-xs font-semibold text-slate-300 hover:text-white transition-all flex items-center gap-1.5';
+        setTimeout(() => { if (campusMapInstance) campusMapInstance.invalidateSize(); }, 200);
+      } else {
+        satWrapper.classList.add('hidden');
+        globeWrapper.classList.remove('hidden');
+        btnGlobe.className = 'px-3.5 py-1.5 rounded-full text-xs font-bold bg-cyan-500 text-slate-950 transition-all flex items-center gap-1.5';
+        btnSat.className = 'px-3.5 py-1.5 rounded-full text-xs font-semibold text-slate-300 hover:text-white transition-all flex items-center gap-1.5';
+      }
+    }
+
+    function scrollToRadar() {
+      const el = document.getElementById('campusRadarSection');
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    // ==========================================
+    // DASHBOARD DATA FETCHING & RENDERING
+    // ==========================================
+    async function refreshAllData() {
+      await Promise.all([
+        loadDashboardReports(),
+        loadMapReports(),
+        loadHotspotStats()
+      ]);
+    }
+
+    async function loadDashboardReports() {
+      try {
+        let url = '';
+        if (AppState.currentDashboardTab === 'mine') {
+          url = '/api/reports/mine?type=lost&tab=pending';
+          const [myLost, myFound] = await Promise.all([
+            api('/api/reports/mine?type=lost&tab=pending').catch(() => []),
+            api('/api/reports/mine?type=found&tab=pending').catch(() => [])
+          ]);
+          AppState.activeReports = [...myLost, ...myFound];
+        } else if (AppState.currentDashboardTab === 'reunited') {
+          const completed = await api('/api/completed').catch(() => []);
+          AppState.reunitedReports = completed;
+          AppState.activeReports = completed;
+        } else if (AppState.currentDashboardTab === 'lost') {
+          AppState.activeReports = await api(`/api/reports/all?type=lost&status=open&q=${encodeURIComponent(AppState.currentSearchQuery)}&limit=150`);
+        } else if (AppState.currentDashboardTab === 'found') {
+          AppState.activeReports = await api(`/api/reports/all?type=found&status=open&q=${encodeURIComponent(AppState.currentSearchQuery)}&limit=150`);
+        } else {
+          // 'all'
+          const [lost, found] = await Promise.all([
+            api(`/api/reports/all?type=lost&status=open&q=${encodeURIComponent(AppState.currentSearchQuery)}&limit=150`),
+            api(`/api/reports/all?type=found&status=open&q=${encodeURIComponent(AppState.currentSearchQuery)}&limit=150`)
+          ]);
+          AppState.activeReports = [...lost, ...found];
+        }
+
+        // Update Nav counts
+        updateCountsDisplay();
+
+        // Apply local category filter
+        applyFiltersAndRender();
+      } catch (err) {
+        console.warn('Failed to load dashboard reports:', err);
+      }
+    }
+
+    async function updateCountsDisplay() {
+      try {
+        const [allLost, allFound, completed] = await Promise.all([
+          api('/api/reports/all?type=lost&status=open&limit=150').catch(() => []),
+          api('/api/reports/all?type=found&status=open&limit=150').catch(() => []),
+          api('/api/completed').catch(() => [])
+        ]);
+
+        const totalLost = allLost.length;
+        const totalFound = allFound.length;
+        const totalReunited = completed.length;
+        const totalAll = totalLost + totalFound;
+
+        document.getElementById('navCountAll').textContent = totalAll;
+        document.getElementById('navCountLost').textContent = totalLost;
+        document.getElementById('navCountFound').textContent = totalFound;
+        document.getElementById('navCountReunited').textContent = totalReunited;
+        document.getElementById('reunitedCountDisplay').textContent = totalReunited;
+        document.getElementById('dashboardTotalReportsText').textContent = `The Campus Archive · ${totalAll} Live Reports`;
+        document.getElementById('tabLost').textContent = `Lost (${totalLost})`;
+        document.getElementById('tabFound').textContent = `Found (${totalFound})`;
+        document.getElementById('tabAll').textContent = `All Campus Items (${totalAll})`;
+
+        if (AppState.user) {
+          const [myLost, myFound] = await Promise.all([
+            api('/api/reports/mine?type=lost&tab=pending').catch(() => []),
+            api('/api/reports/mine?type=found&tab=pending').catch(() => [])
+          ]);
+          document.getElementById('navCountMine').textContent = myLost.length + myFound.length;
+        }
+      } catch (e) {}
+    }
+
+    function setDashboardTab(tab) {
+      AppState.currentDashboardTab = tab;
+      AppState.currentPage = 1;
+
+      // Update button styles
+      const tabs = ['tabAll', 'tabLost', 'tabFound', 'tabMine', 'tabReunited'];
+      tabs.forEach(t => {
+        const el = document.getElementById(t);
+        if (el) el.className = 'filter-tab px-3.5 py-1.5 rounded-full text-xs font-semibold text-[#3D4D29] hover:bg-white/80 transition-all whitespace-nowrap';
+      });
+
+      const activeId = tab === 'all' ? 'tabAll' : (tab === 'lost' ? 'tabLost' : (tab === 'found' ? 'tabFound' : (tab === 'mine' ? 'tabMine' : 'tabReunited')));
+      const activeEl = document.getElementById(activeId);
+      if (activeEl) activeEl.className = 'filter-tab active px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#283618] text-[#F7F4EE] transition-all whitespace-nowrap';
+
+      // Scroll to dashboard
+      const dash = document.getElementById('dashboard');
+      if (dash) dash.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+      loadDashboardReports();
+    }
+
+    function handleTagSearchInput() {
+      clearTimeout(AppState.searchTimer);
+      AppState.searchTimer = setTimeout(() => {
+        AppState.currentSearchQuery = document.getElementById('tagSearchInput').value.trim();
+        AppState.currentPage = 1;
+        loadDashboardReports();
+      }, 300);
+    }
+
+    function filterByCategory(cat) {
+      AppState.currentCategoryFilter = cat;
+      AppState.currentPage = 1;
+      
+      const pills = document.querySelectorAll('.category-pill');
+      pills.forEach(p => {
+        p.className = 'category-pill px-2.5 py-0.5 rounded-full bg-white/80 text-[#3D4D29] font-medium hover:bg-white whitespace-nowrap';
+      });
+      event.target.className = 'category-pill active px-2.5 py-0.5 rounded-full bg-[#283618] text-[#F7F4EE] font-bold whitespace-nowrap';
+
+      applyFiltersAndRender();
+    }
+
+    function applyFiltersAndRender() {
+      let filtered = AppState.activeReports;
+
+      // Category filter
+      if (AppState.currentCategoryFilter) {
+        filtered = filtered.filter(r => (r.category_norm || '').toLowerCase() === AppState.currentCategoryFilter.toLowerCase());
+      }
+
+      AppState.filteredReports = filtered;
+      renderTagsGrid();
+    }
+
+    function renderTagsGrid() {
+      const grid = document.getElementById('hangingTagsGrid');
+      if (!grid) return;
+
+      const total = AppState.filteredReports.length;
+      const totalPages = Math.max(1, Math.ceil(total / AppState.itemsPerPage));
+      if (AppState.currentPage > totalPages) AppState.currentPage = totalPages;
+
+      const startIdx = (AppState.currentPage - 1) * AppState.itemsPerPage;
+      const pageItems = AppState.filteredReports.slice(startIdx, startIdx + AppState.itemsPerPage);
+
+      // Pagination indicators
+      document.getElementById('resultsCountText').textContent = total > 0 ? 
+        `Showing items ${startIdx + 1}-${Math.min(startIdx + AppState.itemsPerPage, total)} of ${total}` : 
+        `No items found.`;
+      document.getElementById('pageIndicator').textContent = `Page ${AppState.currentPage} / ${totalPages}`;
+      document.getElementById('btnPrevPage').disabled = AppState.currentPage <= 1;
+      document.getElementById('btnNextPage').disabled = AppState.currentPage >= totalPages;
+
+      if (pageItems.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full py-16 text-center glass-card rounded-3xl p-8">
+            <p class="text-sm font-semibold text-[#556B2F] mb-3">No campus property records matching your criteria.</p>
+            <button onclick="openReportModal('lost')" class="px-5 py-2.5 rounded-full bg-[#283618] text-white text-xs font-bold">
+              Submit New Report
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = pageItems.map((item, idx) => {
+        if (AppState.currentDashboardTab === 'reunited') {
+          return renderReunitedCard(item, idx);
+        } else if (item.type === 'found') {
+          return renderFoundCard(item, idx);
+        } else {
+          return renderLostCard(item, idx);
+        }
+      }).join('');
+
+      lucide.createIcons();
+    }
+
+    function renderLostCard(item, idx) {
+      const containerClass = `tag-container-${(idx % 4) + 1}`;
+      const matches = item.matches || [];
+      const topMatch = matches.length > 0 ? matches[0] : null;
+
+      let matchBlockHtml = '';
+      if (topMatch) {
+        const scoreLabel = topMatch.label || 'Match';
+        const labelClass = topMatch.score >= 60 ? 'bg-emerald-100 text-emerald-900 border-emerald-300' : 
+                           (topMatch.score >= 35 ? 'bg-amber-100 text-amber-900 border-amber-300' : 'bg-slate-100 text-slate-800 border-slate-300');
+        const reasonText = Array.isArray(topMatch.reasons) ? topMatch.reasons.join(' · ') : '';
+
+        matchBlockHtml = `
+          <div class="mt-3 p-2.5 rounded-xl bg-white/70 border border-[#5c4033]/20 space-y-1">
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full border ${labelClass}">
+                ${scoreLabel} (${Math.round(topMatch.score)}%)
+              </span>
+              <button onclick="startClaimFromTag(${item.id}, ${topMatch.found_id})" 
+                      class="px-2.5 py-1 rounded-md bg-[#283618] hover:bg-[#3D4D29] text-[#F7F4EE] text-[10px] font-bold shadow-xs transition-colors">
+                Reunite →
+              </button>
+            </div>
+            <div class="text-[10px] text-[#283618] font-medium truncate">
+              Match: ${topMatch.found_description || topMatch.found_category}
+            </div>
+            ${reasonText ? `<div class="text-[9px] text-[#6b4c2b] italic leading-tight">${reasonText}</div>` : ''}
+          </div>
+        `;
+      } else {
+        matchBlockHtml = `
+          <div class="mt-3 p-2 rounded-xl bg-white/40 text-[10px] text-[#6b4c2b] italic text-center">
+            No matching found items yet. Engine watches 24/7.
+          </div>
+        `;
+      }
+
+      return `
+        <div class="tag-item lost ${containerClass} relative flex flex-col items-center">
+          <div class="hanging-pin"></div>
+          <div class="twine-loop mb-0 pointer-events-none"></div>
+          <div class="kraft-luggage-tag w-full max-w-[340px] p-6 relative rounded-b-xl">
+            <div class="tag-grommet-ring mx-auto -mt-2 mb-4">
+              <div class="tag-grommet-hole"></div>
+            </div>
+            
+            <div class="flex items-start justify-between mb-3 border-b border-[#5c4033]/20 pb-2">
+              <div>
+                <span class="text-[9px] font-mono tracking-widest uppercase text-[#5c4033] block">The Campus Archive</span>
+                <span class="text-[10px] font-mono font-bold text-[#3d2817]">PROPERTY NO. #L-${item.id}</span>
+              </div>
+              <div class="stamp-badge-lost">[ LOST ]</div>
+            </div>
+
+            <h3 class="font-serif-heading text-xl sm:text-2xl text-[#283618] font-normal leading-snug mb-3 line-clamp-2">
+              ${item.category_raw}
+            </h3>
+
+            <div class="text-xs space-y-1 font-sans mb-3 text-[#3d2b1a]">
+              <div class="tag-ruled-row flex items-baseline justify-between">
+                <span class="font-bold text-[11px] uppercase tracking-wider text-[#6b4c2b]">Reporter:</span>
+                <span class="font-medium text-[11px] text-[#283618]">${item.person_name}</span>
+              </div>
+              <div class="tag-ruled-row flex flex-col">
+                <span class="font-bold text-[11px] uppercase tracking-wider text-[#6b4c2b] mb-0.5">Description:</span>
+                <span class="text-[11px] text-[#283618] italic leading-tight">${item.description_raw}</span>
+              </div>
+              <div class="tag-ruled-row flex items-baseline justify-between">
+                <span class="font-bold text-[11px] uppercase tracking-wider text-[#6b4c2b]">Location:</span>
+                <span class="font-medium text-[11px] text-[#283618]">${item.location_text || 'Campus Zone'}</span>
+              </div>
+              <div class="tag-ruled-row flex items-baseline justify-between">
+                <span class="font-bold text-[11px] uppercase tracking-wider text-[#6b4c2b]">Time:</span>
+                <span class="font-medium text-[11px] text-[#283618]">${item.event_time || 'Recent'}</span>
+              </div>
+            </div>
+
+            ${matchBlockHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderFoundCard(item, idx) {
+      const containerClass = `tag-container-${(idx % 4) + 1}`;
+      const question = item.verification_question || 'Verification required upon claim';
+      const matches = item.matches || [];
+      const topLost = matches.length > 0 ? matches[0] : null;
+
+      let pingActionHtml = '';
+      if (topLost) {
+        pingActionHtml = `
+          <button onclick="promptPingOwner(${item.id}, ${topLost.lost_id}, '${topLost.lost_person}')" 
+                  class="px-2.5 py-1 rounded-md bg-emerald-800 hover:bg-emerald-900 text-white text-[10px] font-bold shadow-xs">
+            Ping Owner (${topLost.lost_person})
+          </button>
+        `;
+      }
+
+      return `
+        <div class="tag-item found ${containerClass} relative flex flex-col items-center">
+          <div class="hanging-pin"></div>
+          <div class="twine-loop mb-0 pointer-events-none"></div>
+          <div class="kraft-luggage-tag w-full max-w-[340px] p-6 relative rounded-b-xl">
+            <div class="tag-grommet-ring mx-auto -mt-2 mb-4">
+              <div class="tag-grommet-hole"></div>
+            </div>
+            
+            <div class="flex items-start justify-between mb-3 border-b border-[#5c4033]/20 pb-2">
+              <div>
+                <span class="text-[9px] font-mono tracking-widest uppercase text-[#5c4033] block">The Campus Archive</span>
+                <span class="text-[10px] font-mono font-bold text-[#3d2817]">PROPERTY NO. #F-${item.id}</span>
+              </div>
+              <div class="stamp-badge-found">[ FOUND ]</div>
+            </div>
+
+            <h3 class="font-serif-heading text-xl sm:text-2xl text-[#283618] font-normal leading-snug mb-3 line-clamp-2">
+              ${item.category_raw}
+            </h3>
+
+            <div class="text-xs space-y-1 font-sans mb-3 text-[#3d2b1a]">
+              <div class="tag-ruled-row flex items-baseline justify-between">
+                <span class="font-bold text-[11px] uppercase tracking-wider text-[#6b4c2b]">Found By:</span>
+                <span class="font-medium text-[11px] text-[#283618]">${item.person_name}</span>
+              </div>
+              <div class="tag-ruled-row flex flex-col">
+                <span class="font-bold text-[11px] uppercase tracking-wider text-[#6b4c2b] mb-0.5">Description:</span>
+                <span class="text-[11px] text-[#283618] italic leading-tight">${item.description_raw}</span>
+              </div>
+              <div class="tag-ruled-row flex items-baseline justify-between">
+                <span class="font-bold text-[11px] uppercase tracking-wider text-[#6b4c2b]">Location:</span>
+                <span class="font-medium text-[11px] text-[#283618]">${item.location_text || 'Campus Zone'}</span>
+              </div>
+            </div>
+
+            <!-- Security Question Box -->
+            <div class="p-2.5 rounded-xl bg-amber-50/90 border border-amber-300 text-[10px] space-y-1">
+              <span class="font-bold text-amber-950 uppercase tracking-wider block">Security Question:</span>
+              <p class="italic text-amber-900 leading-tight">"${question}"</p>
+            </div>
+
+            <!-- Action Bar -->
+            <div class="pt-2 mt-2 border-t border-[#5c4033]/20 flex items-center justify-between">
+              <span class="text-[9px] font-bold text-emerald-800">Secure Vault</span>
+              ${pingActionHtml}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderReunitedCard(item, idx) {
+      const containerClass = `tag-container-${(idx % 4) + 1}`;
+      const snap = item.lost_snapshot || {};
+
+      return `
+        <div class="tag-item reunited ${containerClass} relative flex flex-col items-center">
+          <div class="twine-loop mb-0 pointer-events-none"></div>
+          <div class="kraft-luggage-tag w-full max-w-[340px] p-6 relative rounded-b-xl border-2 border-emerald-800">
+            <div class="tag-grommet-ring mx-auto -mt-2 mb-4">
+              <div class="tag-grommet-hole"></div>
+            </div>
+            
+            <div class="flex items-start justify-between mb-3 border-b border-[#5c4033]/20 pb-2">
+              <div>
+                <span class="text-[9px] font-mono tracking-widest uppercase text-[#5c4033] block">completed.db ledger</span>
+                <span class="text-[10px] font-mono font-bold text-[#3d2817]">TX #${item.id}</span>
+              </div>
+              <div class="stamp-badge-reunited">[ REUNITED ✓ ]</div>
+            </div>
+
+            <h3 class="font-serif-heading text-xl text-[#283618] font-normal mb-2">
+              ${snap.category_norm || 'Campus Item'}
+            </h3>
+
+            <div class="text-xs space-y-1 font-sans text-[#3d2b1a]">
+              <div class="tag-ruled-row flex items-baseline justify-between">
+                <span class="font-bold text-[11px] uppercase tracking-wider text-[#6b4c2b]">Meeting Place:</span>
+                <span class="font-medium text-[11px] text-[#283618] font-bold">${item.meeting_place || 'Campus Zone'}</span>
+              </div>
+              <div class="tag-ruled-row flex items-baseline justify-between">
+                <span class="font-bold text-[11px] uppercase tracking-wider text-[#6b4c2b]">Handover Date:</span>
+                <span class="font-medium text-[11px] text-[#283618]">${item.completed_at || 'Recent'}</span>
+              </div>
+            </div>
+
+            <div class="mt-3 p-2 rounded-xl bg-emerald-100 text-center text-[10px] font-bold text-emerald-950">
+              Verified &amp; Handed Over with 6-Digit OTP
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function changePage(delta) {
+      AppState.currentPage += delta;
+      renderTagsGrid();
+      const dash = document.getElementById('dashboard');
+      if (dash) dash.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    // ==========================================
+    // REPORT MODAL & SUBMISSION (NO PHOTOS)
+    // ==========================================
+    function openReportModal(type = 'lost') {
+      const m = document.getElementById('reportModal');
+      const c = document.getElementById('reportModalContent');
+      const badge = document.getElementById('modalStampBadge');
+      const title = document.getElementById('modalTitle');
+      const typeInput = document.getElementById('reportType');
+      const questionGroup = document.getElementById('foundQuestionGroup');
+      const locLabel = document.getElementById('locationLabel');
+
+      typeInput.value = type;
+      if (type === 'lost') {
+        badge.className = 'stamp-badge-lost';
+        badge.textContent = '[ REPORT LOST ]';
+        title.textContent = 'Report a Lost Item';
+        locLabel.textContent = 'Expected Location';
+        questionGroup.classList.add('hidden');
+      } else {
+        badge.className = 'stamp-badge-found';
+        badge.textContent = '[ REPORT FOUND ]';
+        title.textContent = 'Report a Found Item';
+        locLabel.textContent = 'Location Found';
+        questionGroup.classList.remove('hidden');
+      }
+
+      if (AppState.user) {
+        document.getElementById('reportName').value = AppState.user.name;
+      }
+
+      m.classList.remove('opacity-0', 'pointer-events-none');
+      c.classList.remove('scale-95');
+      c.classList.add('scale-100');
+    }
+
+    function closeReportModal() {
+      const m = document.getElementById('reportModal');
+      const c = document.getElementById('reportModalContent');
+      m.classList.add('opacity-0', 'pointer-events-none');
+      c.classList.remove('scale-100');
+      c.classList.add('scale-95');
+    }
+
+    async function handleReportSubmit(e) {
+      e.preventDefault();
+      const type = document.getElementById('reportType').value;
+      const person_name = document.getElementById('reportName').value.trim();
+      const category_raw = document.getElementById('reportCategory').value.trim();
+      const description_raw = document.getElementById('reportDescription').value.trim();
+      const location_text = document.getElementById('reportLocation').value.trim();
+      const event_time = document.getElementById('reportTime').value.trim() || undefined;
+      const verification_question = type === 'found' ? document.getElementById('reportQuestion').value.trim() : undefined;
+      const lat = document.getElementById('reportLat').value ? parseFloat(document.getElementById('reportLat').value) : undefined;
+      const lng = document.getElementById('reportLng').value ? parseFloat(document.getElementById('reportLng').value) : undefined;
+
+      const btn = document.getElementById('btnSubmitReport');
+      btn.disabled = true;
+      btn.textContent = 'Processing NLP & Matching...';
+
+      try {
+        const payload = {
+          type,
+          person_name,
+          category_raw,
+          description_raw,
+          location_text,
+          event_time,
+          verification_question,
+          lat,
+          lng
+        };
+
+        const res = await api('/api/reports', {
+          method: 'POST',
+          body: payload
+        });
+
+        toast(`${type.toUpperCase()} report registered successfully!`, 'success');
+        closeReportModal();
+
+        // Show Thermal Receipt Printer Animation
+        showThermalReceipt(res, res.matches || []);
+
+        // Refresh UI
+        refreshAllData();
+      } catch (err) {
+        toast(err.message, 'error');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Submit & Match Now →';
+      }
+    }
+
+    function showMatchResults(res) {
+      const modal = document.getElementById('matchResultsModal');
+      const content = document.getElementById('matchResultsModalContent');
+      const title = document.getElementById('matchModalTitle');
+      const body = document.getElementById('matchModalBody');
+
+      title.textContent = `Matching Results: ${res.category_norm || res.category_raw}`;
+      const matches = res.matches || [];
+
+      if (matches.length > 0) {
+        body.innerHTML = `
+          <div class="p-3 bg-emerald-50 rounded-xl text-emerald-950 text-xs font-semibold mb-2">
+            Engine found <strong>${matches.length} probable item(s)</strong> matching your description!
+          </div>
+          ${matches.map(m => `
+            <div class="p-3 bg-white border border-[#3D4D29]/20 rounded-xl space-y-1">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-[#283618]">${m.found_category || m.lost_category || 'Matched Item'}</span>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-900">
+                  ${m.label} (${Math.round(m.score)}%)
+                </span>
+              </div>
+              <p class="text-[11px] text-[#556B2F] italic">${m.found_description || m.lost_description || ''}</p>
+              <div class="text-[10px] text-[#6b4c2b]">📍 Location: ${m.found_location || m.lost_location || 'Campus'}</div>
+              <div class="text-[9px] text-[#8a7356]">${Array.isArray(m.reasons) ? m.reasons.join(' · ') : ''}</div>
+            </div>
+          `).join('')}
+        `;
+      } else {
+        body.innerHTML = `
+          <div class="p-4 bg-amber-50 rounded-xl text-amber-950 text-xs text-center">
+            No matching items found yet. Your report is open and our engine will notify you automatically when a match appears.
+          </div>
+        `;
+      }
+
+      modal.classList.remove('opacity-0', 'pointer-events-none');
+      content.classList.remove('scale-95');
+      content.classList.add('scale-100');
+    }
+
+    function closeMatchResultsModal() {
+      const modal = document.getElementById('matchResultsModal');
+      const content = document.getElementById('matchResultsModalContent');
+      modal.classList.add('opacity-0', 'pointer-events-none');
+      content.classList.remove('scale-100');
+      content.classList.add('scale-95');
+    }
+
+    // ==========================================
+    // THERMAL RECEIPT PRINTER (PHYSICAL ANIMATION)
+    // ==========================================
+    let currentReceiptReport = null;
+    let currentReceiptMatches = [];
+
+    function playThermalPrinterSound() {
+      try {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContext) return;
+        const ctx = new AudioContext();
+
+        // Thermal stepper motor pulses
+        const pulseTimes = [0.1, 0.45, 0.8, 1.15, 1.5, 1.85, 2.2, 2.55];
+        pulseTimes.forEach(time => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(680, ctx.currentTime + time);
+          osc.frequency.exponentialRampToValueAtTime(320, ctx.currentTime + time + 0.18);
+          gain.gain.setValueAtTime(0.12, ctx.currentTime + time);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + time + 0.18);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + time);
+          osc.stop(ctx.currentTime + time + 0.2);
+        });
+
+        // Guillotine cutter snap
+        const cutOsc = ctx.createOscillator();
+        const cutGain = ctx.createGain();
+        cutOsc.type = 'triangle';
+        cutOsc.frequency.setValueAtTime(220, ctx.currentTime + 2.9);
+        cutOsc.frequency.exponentialRampToValueAtTime(60, ctx.currentTime + 3.05);
+        cutGain.gain.setValueAtTime(0.35, ctx.currentTime + 2.9);
+        cutGain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 3.05);
+        cutOsc.connect(cutGain);
+        cutGain.connect(ctx.destination);
+        cutOsc.start(ctx.currentTime + 2.9);
+        cutOsc.stop(ctx.currentTime + 3.1);
+      } catch (e) {}
+    }
+
+    function showThermalReceipt(report, matches = []) {
+      currentReceiptReport = report;
+      currentReceiptMatches = matches;
+
+      const modal = document.getElementById('receiptPrinterModal');
+      const content = document.getElementById('receiptPaperContent');
+      const wrapper = document.getElementById('receiptPaperFeedWrapper');
+      const ledText = document.getElementById('receiptLedText');
+      const ledDot = document.getElementById('receiptLedDot');
+      const btnMatches = document.getElementById('btnReceiptMatches');
+
+      const d = report.event_time ? new Date(report.event_time) : new Date();
+      const day = String(d.getDate()).padStart(2, '0');
+      const mo = String(d.getMonth() + 1).padStart(2, '0');
+      const yr = d.getFullYear();
+      const ho = String(d.getHours()).padStart(2, '0');
+      const mi = String(d.getMinutes()).padStart(2, '0');
+      const formattedDate = `${day}/${mo} ${yr} ${ho}.${mi}`;
+      const receiptNo = String(report.id || '001256').padStart(6, '0');
+
+      content.innerHTML = `
+        <div class="flex items-baseline justify-between mb-4">
+          <span class="text-sm font-black tracking-widest text-[#dc2626] uppercase font-sans">RECEIPT</span>
+          <span class="text-xs font-mono font-bold tracking-wider text-[#1c1917]">No. ${receiptNo}</span>
+        </div>
+
+        <div class="text-center my-3">
+          <h1 class="text-4xl sm:text-5xl font-normal text-[#dc2626] leading-none select-none" style="font-family: 'Yellowtail', 'Caveat', cursive; transform: rotate(-2.5deg);">
+            gotIT* Mathura
+          </h1>
+          <div class="text-[10px] font-mono uppercase tracking-widest text-[#dc2626] font-bold mt-1">
+            CAMPUS PROPERTY ARCHIVE
+          </div>
+          <div class="text-[9px] font-mono text-[#57534e] mt-1 tracking-tight">
+            /Embrace the Heritage, Track the Legend/
+          </div>
+        </div>
+
+        <div class="border-t border-dashed border-[#1c1917]/70 my-3"></div>
+        <div class="text-center font-mono font-bold text-xs tracking-wider text-[#1c1917] py-0.5">
+          DATE: ${formattedDate}
+        </div>
+        <div class="border-t border-dashed border-[#1c1917]/70 my-3"></div>
+
+        <div class="space-y-3.5 my-4 text-[11px] font-mono">
+          <div>
+            <div class="font-bold text-[#1c1917] capitalize">${report.category_raw || 'Unspecified Item'}</div>
+            <div class="flex items-baseline justify-between text-[#44403c]">
+              <span class="text-[10px] text-[#78716c]">Campus Property Class</span>
+              <span class="dotted-leader flex-1 mx-2"></span>
+              <span class="font-bold text-[#1c1917]">#L-${report.id}</span>
+            </div>
+          </div>
+
+          <div>
+            <div class="font-bold text-[#1c1917]">Physical Description</div>
+            <div class="flex items-baseline justify-between text-[#44403c]">
+              <span class="text-[10px] text-[#78716c] truncate max-w-[170px]">"${report.description_raw}"</span>
+              <span class="dotted-leader flex-1 mx-2"></span>
+              <span class="font-bold text-[#dc2626]">LOGGED</span>
+            </div>
+          </div>
+
+          <div>
+            <div class="font-bold text-[#1c1917]">Expected Location</div>
+            <div class="flex items-baseline justify-between text-[#44403c]">
+              <span class="text-[10px] text-[#78716c] truncate max-w-[170px]">${report.location_text || 'GLA Campus'}</span>
+              <span class="dotted-leader flex-1 mx-2"></span>
+              <span class="font-bold text-[#1c1917]">TRACKED</span>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex items-baseline justify-between text-[#1c1917]">
+              <span class="font-bold">Reporter: ${report.person_name}</span>
+              <span class="dotted-leader flex-1 mx-2"></span>
+              <span class="font-bold text-emerald-800">CONFIRMED</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="border-t border-dashed border-[#1c1917]/70 my-3"></div>
+
+        <div class="flex items-center justify-between text-xs sm:text-sm font-bold font-mono tracking-wider py-1">
+          <span>TOTAL:</span>
+          <span class="text-[#dc2626]">1 REPORT REGISTERED</span>
+        </div>
+
+        <div class="border-t border-dashed border-[#1c1917]/70 my-3"></div>
+
+        <div class="my-4 flex flex-col items-center">
+          <svg class="w-full max-w-[260px] h-14" viewBox="0 0 280 50">
+            <rect x="0" y="0" width="280" height="50" fill="transparent" />
+            ${[4, 2, 6, 2, 1, 4, 2, 5, 1, 3, 6, 2, 4, 1, 2, 5, 3, 2, 1, 4, 5, 2, 1, 3, 2, 6, 4, 1, 3, 2, 5, 1, 4, 2, 3, 6, 1, 2, 4, 5, 2, 1, 3, 4, 2, 5, 1, 3, 6, 2, 4, 1, 3, 5, 2, 1, 4, 2, 6, 3, 1, 5, 2, 4].map((w, idx) => `
+              <rect x="${12 + idx * 4.1}" y="2" width="${w > 3 ? 2.5 : 1.2}" height="46" fill="#1c1917" />
+            `).join('')}
+          </svg>
+          <div class="text-[9px] font-mono tracking-[0.3em] text-[#44403c] mt-1 uppercase">
+            * L - ${report.id} - GLA - MATHURA *
+          </div>
+        </div>
+
+        <div class="text-center my-3">
+          <div class="text-3xl sm:text-4xl text-[#dc2626] font-normal leading-none select-none" style="font-family: 'Yellowtail', 'Caveat', cursive; transform: rotate(-3deg);">
+            Thank You!
+          </div>
+        </div>
+
+        <div class="pt-3 border-t border-[#1c1917]/20 flex items-center justify-between text-[8px] font-mono text-[#57534e] uppercase tracking-wider">
+          <div>tel: 1800-GLA-CAMPUS</div>
+          <div class="font-bold">WESTTENTHDENIM / GLA MATHURA</div>
+        </div>
+      `;
+
+      if (matches && matches.length > 0) {
+        btnMatches.textContent = `View ${matches.length} Instant Matches Found →`;
+        btnMatches.onclick = () => {
+          closeReceiptPrinterModal();
+          showMatchResults(report);
+        };
+      } else {
+        btnMatches.textContent = 'Done · Return to Campus Registry';
+        btnMatches.onclick = closeReceiptPrinterModal;
+      }
+
+      // Reset & Trigger animation
+      wrapper.classList.remove('receipt-feed-animation');
+      void wrapper.offsetWidth;
+      wrapper.classList.add('receipt-feed-animation');
+
+      ledText.textContent = 'FEEDING';
+      ledDot.className = 'w-2 h-2 rounded-full bg-amber-400 animate-pulse';
+
+      playThermalPrinterSound();
+
+      setTimeout(() => {
+        ledText.textContent = 'READY';
+        ledDot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+        confetti({
+          particleCount: 50,
+          spread: 60,
+          origin: { y: 0.7 },
+          colors: ['#dc2626', '#283618', '#606C38', '#dfcaa7']
+        });
+      }, 3100);
+
+      modal.classList.remove('opacity-0', 'pointer-events-none');
+    }
+
+    function reprintCurrentReceipt() {
+      if (currentReceiptReport) {
+        showThermalReceipt(currentReceiptReport, currentReceiptMatches);
+      }
+    }
+
+    function closeReceiptPrinterModal() {
+      const modal = document.getElementById('receiptPrinterModal');
+      modal.classList.add('opacity-0', 'pointer-events-none');
+    }
+
+    // ==========================================
+    // MAP PICKER MODAL
+    // ==========================================
+    let pickerMapInstance = null;
+
+    function openMapPicker() {
+      const m = document.getElementById('mapPickerModal');
+      const c = document.getElementById('mapPickerModalContent');
+      m.classList.remove('opacity-0', 'pointer-events-none');
+      c.classList.remove('scale-95');
+      c.classList.add('scale-100');
+
+      setTimeout(() => {
+        if (!pickerMapInstance) {
+          pickerMapInstance = L.map('pickerMap', {
+            center: [27.6056, 77.5935],
+            zoom: 17,
+            minZoom: 16,
+            maxZoom: 19
+          });
+          L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+            attribution: 'Imagery © Esri',
+            maxZoom: 19
+          }).addTo(pickerMapInstance);
+
+          pickerMapInstance.on('click', e => {
+            const { lat, lng } = e.latlng;
+            setPickerMarker(lat, lng);
+          });
+        }
+        pickerMapInstance.invalidateSize();
+      }, 250);
+    }
+
+    function setPickerMarker(lat, lng) {
+      if (AppState.pickerMarker) {
+        AppState.pickerMarker.setLatLng([lat, lng]);
+      } else {
+        AppState.pickerMarker = L.circleMarker([lat, lng], { radius: 8, fillColor: '#ef4444', color: '#fff', weight: 2 }).addTo(pickerMapInstance);
+      }
+
+      // Find nearest zone
+      let nearest = null;
+      let minD = Infinity;
+      AppState.zones.forEach(z => {
+        if (z.lat && z.lng) {
+          const d = Math.hypot(z.lat - lat, z.lng - lng);
+          if (d < minD) { minD = d; nearest = z; }
+        }
+      });
+
+      const zoneName = nearest ? nearest.name : 'Custom Spot';
+      document.getElementById('pickerResolvedZone').textContent = `Selected: ${zoneName} (${lat.toFixed(5)}, ${lng.toFixed(5)})`;
+      document.getElementById('pickerResolvedZone').dataset.lat = lat;
+      document.getElementById('pickerResolvedZone').dataset.lng = lng;
+      document.getElementById('pickerResolvedZone').dataset.zone = zoneName;
+    }
+
+    function confirmMapPick() {
+      const zEl = document.getElementById('pickerResolvedZone');
+      const lat = zEl.dataset.lat;
+      const lng = zEl.dataset.lng;
+      const zone = zEl.dataset.zone;
+
+      if (lat && lng) {
+        document.getElementById('reportLocation').value = zone;
+        document.getElementById('reportLat').value = lat;
+        document.getElementById('reportLng').value = lng;
+        toast(`Location set: ${zone}`);
+      }
+      closeMapPicker();
+    }
+
+    function closeMapPicker() {
+      const m = document.getElementById('mapPickerModal');
+      const c = document.getElementById('mapPickerModalContent');
+      m.classList.add('opacity-0', 'pointer-events-none');
+      c.classList.remove('scale-100');
+      c.classList.add('scale-95');
+    }
+
+    // ==========================================
+    // CLAIM LIFECYCLE (QUESTION, CHAT, MEETING, OTP)
+    // ==========================================
+    async function startClaimFromTag(lostId, foundId) {
+      if (!AppState.user) {
+        toast('Please login to start claim verification', 'error');
+        showAuthModal();
+        return;
+      }
+
+      try {
+        const res = await api('/api/claims/start', {
+          method: 'POST',
+          body: { lost_id: lostId, found_id: foundId }
+        });
+        openClaimModal(res.claim_id);
+      } catch (err) {
+        toast(err.message, 'error');
+      }
+    }
+
+    async function openClaimModal(claimId) {
+      const m = document.getElementById('claimModal');
+      const c = document.getElementById('claimModalContent');
+
+      try {
+        const claim = await api(`/api/claims/${claimId}`);
+        AppState.currentClaim = claim;
+
+        document.getElementById('claimIdDisplay').textContent = `CLAIM #${claim.id}`;
+        document.getElementById('claimStatusBadge').textContent = `[ STATUS: ${claim.status.toUpperCase()} ]`;
+        document.getElementById('claimQuestionText').textContent = `"${claim.verification_question || 'Describe your item in detail'}"`;
+
+        // Update step UI based on status
+        renderClaimStages(claim);
+
+        m.classList.remove('opacity-0', 'pointer-events-none');
+        c.classList.remove('scale-95');
+        c.classList.add('scale-100');
+      } catch (err) {
+        toast(err.message, 'error');
+      }
+    }
+
+    function renderClaimStages(claim) {
+      const st = claim.status; // awaiting_answer, answer_submitted, chat_open, meeting_set, otp_issued, completed
+      const isLostUser = AppState.user && AppState.user.id === claim.lost_user_id;
+
+      document.getElementById('claimStageAnswer').classList.add('hidden');
+      document.getElementById('claimStageDecision').classList.add('hidden');
+      document.getElementById('claimStageChatAndMeeting').classList.add('hidden');
+      document.getElementById('claimStageOtp').classList.add('hidden');
+
+      // Update Step Indicators
+      ['step1Indicator', 'step2Indicator', 'step3Indicator', 'step4Indicator'].forEach(s => {
+        document.getElementById(s).className = 'py-1.5 rounded-lg bg-black/5 text-[#556B2F]';
+      });
+
+      if (st === 'awaiting_answer') {
+        document.getElementById('step1Indicator').className = 'py-1.5 rounded-lg bg-[#283618] text-white';
+        document.getElementById('claimStageAnswer').classList.remove('hidden');
+      } else if (st === 'answer_submitted') {
+        document.getElementById('step2Indicator').className = 'py-1.5 rounded-lg bg-[#283618] text-white';
+        if (!isLostUser) {
+          // Finder can decide
+          document.getElementById('claimSubmittedAnswerDisplay').textContent = `"${claim.answer_text}"`;
+          document.getElementById('claimStageDecision').classList.remove('hidden');
+        } else {
+          document.getElementById('claimStageAnswer').classList.remove('hidden');
+          document.getElementById('claimStageAnswer').innerHTML = `
+            <div class="p-4 bg-blue-50 text-blue-900 rounded-xl text-center text-xs">
+              Your answer has been submitted! Waiting for finder to approve and open chat.
+            </div>
+          `;
+        }
+      } else if (st === 'chat_open' || st === 'meeting_set' || st === 'otp_issued') {
+        document.getElementById('step3Indicator').className = 'py-1.5 rounded-lg bg-[#283618] text-white';
+        document.getElementById('claimStageChatAndMeeting').classList.remove('hidden');
+        loadChatMessages(claim.id);
+
+        if (st === 'meeting_set' || st === 'otp_issued') {
+          const z = AppState.zones.find(zone => zone.id === claim.meeting_zone_id);
+          document.getElementById('currentMeetingInfo').textContent = `Agreed Meeting Place: ${z ? z.name : 'Campus Zone'}`;
+        }
+
+        if (st === 'otp_issued') {
+          document.getElementById('step4Indicator').className = 'py-1.5 rounded-lg bg-[#283618] text-white';
+          document.getElementById('claimStageOtp').classList.remove('hidden');
+        }
+      } else if (st === 'completed') {
+        document.getElementById('step4Indicator').className = 'py-1.5 rounded-lg bg-emerald-700 text-white';
+        document.getElementById('claimStageOtp').classList.remove('hidden');
+        document.getElementById('claimStageOtp').innerHTML = `
+          <div class="relative py-6 flex flex-col items-center justify-center overflow-hidden">
+            <!-- Physical Wooden Stamp Tool -->
+            <div class="stamp-tool-slamming absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none z-50 flex flex-col items-center">
+              <div class="w-8 h-14 rounded-full bg-gradient-to-r from-[#4a2e16] via-[#7a4e27] to-[#3a200e] shadow-2xl border border-[#2b1609]"></div>
+              <div class="w-12 h-3 bg-gradient-to-r from-[#b38728] via-[#fbf5b7] to-[#9e721d] rounded-sm shadow-md"></div>
+              <div class="w-36 h-6 bg-gradient-to-b from-[#5c3a21] to-[#3b2311] rounded-md shadow-2xl"></div>
+              <div class="w-34 h-2.5 bg-[#171717] rounded-b-sm"></div>
+            </div>
+
+            <!-- Stamped Card Target -->
+            <div class="stamp-card-shake relative w-full p-6 pt-8 rounded-2xl bg-[#dfcaa7] border-2 border-[#1e3a8a]/40 shadow-xl text-center">
+              <div class="tag-grommet-ring mx-auto -mt-4 mb-3">
+                <div class="tag-grommet-hole"></div>
+              </div>
+              <div class="ink-stamp-animated mb-4 inline-block">
+                <div class="rubber-stamp-reunited">
+                  <div class="text-[9px] font-mono tracking-widest opacity-80 mb-0.5">★ GLA UNIVERSITY ARCHIVE ★</div>
+                  <div class="text-2xl font-black tracking-wider leading-none">REUNITED</div>
+                  <div class="text-[8px] font-mono tracking-widest mt-1 opacity-90 border-t border-[#1e3a8a]/30 pt-0.5">VERIFIED PROPERTY HANDOVER</div>
+                </div>
+              </div>
+              <h4 class="font-bold text-[#283618] text-sm">Handover Verified &amp; Stamped!</h4>
+              <p class="text-xs text-[#5c4033] mt-1">Transaction recorded permanently into completed.db ledger.</p>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    async function submitClaimAnswer() {
+      const answer = document.getElementById('claimAnswerInput').value.trim();
+      if (!answer) return toast('Please enter an answer', 'error');
+
+      try {
+        await api(`/api/claims/${AppState.currentClaim.id}/answer`, {
+          method: 'POST',
+          body: { answer }
+        });
+        toast('Answer submitted! Waiting for finder review.');
+        openClaimModal(AppState.currentClaim.id);
+      } catch (err) {
+        toast(err.message, 'error');
+      }
+    }
+
+    async function submitClaimDecision(approved) {
+      try {
+        await api(`/api/claims/${AppState.currentClaim.id}/decision`, {
+          method: 'POST',
+          body: { decision: approved ? 'approve' : 'reject', approved }
+        });
+        toast(approved ? 'Claim approved! Chat is open.' : 'Claim rejected.');
+        openClaimModal(AppState.currentClaim.id);
+      } catch (err) {
+        toast(err.message, 'error');
+      }
+    }
+
+    async function loadChatMessages(claimId) {
+      const box = document.getElementById('chatMessagesBox');
+      try {
+        const msgs = await api(`/api/claims/${claimId}/messages`);
+        if (msgs.length === 0) {
+          box.innerHTML = `<div class="text-center text-[10px] text-[#556B2F] italic py-4">No messages yet. Send a message to arrange handover!</div>`;
+          return;
+        }
+        box.innerHTML = msgs.map(m => {
+          const isMe = AppState.user && m.sender_id === AppState.user.id;
+          return `
+            <div class="flex flex-col ${isMe ? 'items-end' : 'items-start'}">
+              <span class="text-[9px] text-[#6b4c2b]">${m.sender_name}</span>
+              <div class="px-3 py-1.5 rounded-xl text-xs max-w-[80%] ${isMe ? 'bg-[#283618] text-[#F7F4EE]' : 'bg-white border text-[#283618]'}">
+                ${m.text}
+              </div>
+            </div>
+          `;
+        }).join('');
+        box.scrollTop = box.scrollHeight;
+      } catch (e) {}
+    }
+
+    async function sendChatMessage() {
+      const input = document.getElementById('chatInputText');
+      const text = input.value.trim();
+      if (!text) return;
+
+      try {
+        await api(`/api/claims/${AppState.currentClaim.id}/message`, {
+          method: 'POST',
+          body: { text }
+        });
+        input.value = '';
+        loadChatMessages(AppState.currentClaim.id);
+      } catch (err) {
+        toast(err.message, 'error');
+      }
+    }
+
+    async function submitMeetingLocation() {
+      const zoneId = parseInt(document.getElementById('meetingZoneSelect').value);
+      try {
+        await api(`/api/claims/${AppState.currentClaim.id}/meeting`, {
+          method: 'POST',
+          body: { zone_id: zoneId, meeting_zone_id: zoneId }
+        });
+        toast('Campus meeting zone updated!');
+        openClaimModal(AppState.currentClaim.id);
+      } catch (err) {
+        toast(err.message, 'error');
+      }
+    }
+
+    async function requestIssueOtp() {
+      try {
+        const res = await api(`/api/claims/${AppState.currentClaim.id}/issue_otp`, { method: 'POST' });
+        toast('6-Digit OTP Generated!');
+        if (res.otp) {
+          document.getElementById('otpCodeNumber').textContent = res.otp;
+        }
+        openClaimModal(AppState.currentClaim.id);
+      } catch (err) {
+        toast(err.message, 'error');
+      }
+    }
+
+    async function verifyClaimOtp() {
+      const otp = document.getElementById('otpVerifyInput').value.trim();
+      if (!otp) return toast('Please enter the 6-digit OTP', 'error');
+
+      try {
+        await api(`/api/claims/${AppState.currentClaim.id}/verify_otp`, {
+          method: 'POST',
+          body: { otp }
+        });
+
+        // Trigger Confetti Celebration!
+        confetti({
+          particleCount: 120,
+          spread: 70,
+          origin: { y: 0.6 }
+        });
+
+        toast('Handover verified! Transferred to completed.db!', 'success');
+        openClaimModal(AppState.currentClaim.id);
+        refreshAllData();
+      } catch (err) {
+        toast(err.message, 'error');
+      }
+    }
+
+    function closeClaimModal() {
+      const m = document.getElementById('claimModal');
+      const c = document.getElementById('claimModalContent');
+      m.classList.add('opacity-0', 'pointer-events-none');
+      c.classList.remove('scale-100');
+      c.classList.add('scale-95');
+    }
+
+    // ==========================================
+    // PINGS & NOTIFICATIONS
+    // ==========================================
+    function promptPingOwner(foundId, lostId, ownerName) {
+      document.getElementById('pingModalText').textContent = `Send an instant alert to ${ownerName} regarding found report #F-${foundId}?`;
+      const btn = document.getElementById('btnConfirmPing');
+      btn.onclick = () => executePing(foundId, lostId);
+
+      const m = document.getElementById('pingModal');
+      const c = document.getElementById('pingModalContent');
+      m.classList.remove('opacity-0', 'pointer-events-none');
+      c.classList.remove('scale-95');
+      c.classList.add('scale-100');
+    }
+
+    function closePingModal() {
+      const m = document.getElementById('pingModal');
+      const c = document.getElementById('pingModalContent');
+      m.classList.add('opacity-0', 'pointer-events-none');
+      c.classList.remove('scale-100');
+      c.classList.add('scale-95');
+    }
+
+    async function executePing(foundId, lostId) {
+      try {
+        await api('/api/pings', {
+          method: 'POST',
+          body: { found_id: foundId, lost_id: lostId }
+        });
+        toast('Ping alert dispatched to owner!', 'success');
+        closePingModal();
+      } catch (err) {
+        toast(err.message, 'error');
+      }
+    }
+
+    function toggleNotificationsDrawer() {
+      const d = document.getElementById('notificationsDrawer');
+      const c = document.getElementById('notificationsDrawerContent');
+      const isHidden = d.classList.contains('opacity-0');
+
+      if (isHidden) {
+        d.classList.remove('opacity-0', 'pointer-events-none');
+        c.classList.remove('translate-x-full');
+        loadNotifications();
+      } else {
+        d.classList.add('opacity-0', 'pointer-events-none');
+        c.classList.add('translate-x-full');
+      }
+    }
+
+    async function loadNotifications() {
+      const box = document.getElementById('notificationsList');
+      const badge = document.getElementById('notifCountBadge');
+      if (!AppState.user) return;
+
+      try {
+        const notifs = await api('/api/notifications');
+        const unread = notifs.filter(n => !n.read);
+
+        if (badge) {
+          badge.classList.toggle('hidden', unread.length === 0);
+        }
+
+        if (notifs.length === 0) {
+          box.innerHTML = `<div class="text-xs text-[#556B2F] text-center py-8 italic">No notifications yet.</div>`;
+          return;
+        }
+
+        box.innerHTML = notifs.map(n => `
+          <div class="p-3 rounded-xl border ${n.read ? 'bg-white/60 border-black/5 text-[#556B2F]' : 'bg-white border-[#283618]/30 text-[#283618] shadow-xs'} space-y-1">
+            <div class="flex items-center justify-between">
+              <span class="text-[9px] font-bold uppercase tracking-wider text-[#6b4c2b]">${n.type}</span>
+              <span class="text-[9px] text-slate-400 font-mono">${n.created_at.split(' ')[1] || ''}</span>
+            </div>
+            <p class="text-xs leading-snug">${n.text}</p>
+            ${!n.read ? `
+              <button onclick="markNotificationRead(${n.id})" class="text-[10px] font-bold text-[#283618] hover:underline pt-1">
+                Mark as read ✓
+              </button>
+            ` : ''}
+          </div>
+        `).join('');
+      } catch (e) {}
+    }
+
+    async function markNotificationRead(id) {
+      try {
+        await api(`/api/notifications/${id}/read`, { method: 'POST' });
+        loadNotifications();
+      } catch (e) {}
+    }
+
+    // ==========================================
+    // THREE.JS 3D GLOBE RADAR (VISUALIZER MODE 2)
+    // ==========================================
+    function initGlobeRadar() {
+      const container = document.getElementById('globeCanvasContainer');
+      const canvas = document.getElementById('globeCanvas');
+      if (!container || !canvas) return;
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 1000);
+      camera.position.z = 2.4;
+
+      const renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true });
+      renderer.setSize(container.clientWidth, container.clientHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+      // Earth Wireframe Sphere
+      const geom = new THREE.SphereGeometry(1, 32, 32);
+      const mat = new THREE.MeshBasicMaterial({ color: 0x06b6d4, wireframe: true, transparent: true, opacity: 0.18 });
+      const sphere = new THREE.Mesh(geom, mat);
+      scene.add(sphere);
+
+      // Inner Core
+      const coreGeom = new THREE.SphereGeometry(0.97, 24, 24);
+      const coreMat = new THREE.MeshBasicMaterial({ color: 0x032840, transparent: true, opacity: 0.6 });
+      scene.add(new THREE.Mesh(coreGeom, coreMat));
+
+      function animate() {
+        requestAnimationFrame(animate);
+        sphere.rotation.y += 0.003;
+        renderer.render(scene, camera);
+      }
+      animate();
+
+      window.addEventListener('resize', () => {
+        if (!container) return;
+        camera.aspect = container.clientWidth / container.clientHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(container.clientWidth, container.clientHeight);
+      });
+    }
+
+    // ==========================================
+    // DOM BOOTSTRAP
+    // ==========================================
+    document.addEventListener('DOMContentLoaded', async () => {
+      lucide.createIcons();
+      await checkAuth();
+      await loadZones();
+      initCampusMap();
+      initGlobeRadar();
+      await refreshAllData();
+
+      // Poll notifications periodically
+      setInterval(() => {
+        if (AppState.user) loadNotifications();
+      }, 15000);
+    });
+  </script>
+</body>
+</html>

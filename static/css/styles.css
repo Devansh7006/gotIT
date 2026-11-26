@@ -1,0 +1,235 @@
+:root {
+  --olive-950: #1a2410;
+  --olive-900: #283618;
+  --olive-800: #384624;
+  --olive-700: #3D4D29;
+  --olive-600: #556B2F;
+  --olive-500: #606C38;
+  --olive-400: #7c8d4e;
+  --olive-200: #CCD5AE;
+  --olive-100: #E9EDC9;
+  --cream-warm: #F7F4EE;
+  --cream-tint: #F3ECE2;
+  --glass-surface: rgba(255, 255, 255, 0.65);
+  --glass-border: rgba(61, 77, 41, 0.15);
+  --glass-shadow: 0 20px 45px -12px rgba(40, 54, 24, 0.12);
+}
+
+@font-face {
+  font-family: 'Bitho';
+  src: url('/static/assets/fonts/bitho-luxury.woff2') format('woff2'),
+       url('/static/assets/fonts/bitho-luxury.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--olive-900);
+  background-color: #F6F2EC;
+  background-image: 
+    radial-gradient(circle at 50% 15%, rgba(255, 253, 248, 0.7) 0%, rgba(245, 238, 226, 0.88) 60%),
+    url('/static/assets/cream-texture.jpg');
+  background-repeat: repeat;
+  background-size: cover;
+  background-attachment: fixed;
+  overflow-x: hidden;
+  margin: 0;
+  padding: 0;
+}
+
+.font-bitho, .font-serif-heading {
+  font-family: 'Bitho', 'Playfair Display', Georgia, serif;
+  font-feature-settings: "liga" 1, "dlig" 1;
+  letter-spacing: -0.015em;
+}
+
+.font-display-italic {
+  font-family: 'Bitho', 'Instrument Serif', Georgia, serif;
+  font-feature-settings: "liga" 1, "dlig" 1;
+}
+
+/* Glass Elements */
+.glass-pill {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.75) 0%,
+    rgba(255, 255, 255, 0.45) 50%,
+    rgba(247, 244, 238, 0.50) 100%
+  );
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-top: 1.5px solid rgba(255, 255, 255, 0.95);
+  border-bottom: 1px solid rgba(61, 77, 41, 0.12);
+  box-shadow: 
+    0 20px 45px -12px rgba(40, 54, 24, 0.10),
+    0 4px 16px -2px rgba(40, 54, 24, 0.04),
+    inset 0 1.5px 1.5px 0 rgba(255, 255, 255, 0.95);
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(61, 77, 41, 0.15);
+  box-shadow: 0 16px 36px -10px rgba(40, 54, 24, 0.09), inset 0 1px 2px rgba(255, 255, 255, 0.9);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-card:hover {
+  background: rgba(255, 255, 255, 0.88);
+  border-color: rgba(61, 77, 41, 0.28);
+  box-shadow: 0 22px 48px -10px rgba(40, 54, 24, 0.14);
+}
+
+/* Vintage Luggage Tag Styles */
+.kraft-luggage-tag {
+  background-color: #f0dbbe;
+  background-image: 
+    radial-gradient(circle at 50% 20%, rgba(255, 255, 255, 0.45) 0%, rgba(214, 182, 137, 0.65) 100%),
+    url('/static/assets/cream-texture.jpg');
+  background-size: cover;
+  background-blend-mode: multiply;
+  clip-path: polygon(24px 0%, calc(100% - 24px) 0%, 100% 28px, 100% 100%, 0% 100%, 0% 28px);
+  box-shadow: 0 16px 36px -10px rgba(50, 36, 18, 0.28), 0 2px 6px rgba(0, 0, 0, 0.06), inset 0 1px 2px rgba(255, 255, 255, 0.7);
+  border-bottom: 3px solid #b68d54;
+  border-right: 1px solid #c79f64;
+}
+
+.tag-grommet-ring {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #4a3418 30%, #a47843 35%, #d9b177 70%, #8c602d 100%);
+  box-shadow: inset 0 1px 2px rgba(0,0,0,0.5), 0 2px 4px rgba(0,0,0,0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tag-grommet-hole {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #2b1d0e;
+  box-shadow: inset 0 2px 3px rgba(0,0,0,0.8);
+}
+
+.tag-ruled-row {
+  border-bottom: 1px dashed rgba(74, 52, 24, 0.22);
+  padding: 5px 0;
+}
+
+/* Stamp Badges */
+.stamp-badge-lost {
+  border: 1.5px dashed #b91c1c;
+  color: #991b1b;
+  padding: 2px 8px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  transform: rotate(-2deg);
+  background: rgba(239, 68, 68, 0.08);
+  display: inline-block;
+  text-transform: uppercase;
+  font-size: 10px;
+  border-radius: 4px;
+}
+
+.stamp-badge-found {
+  border: 1.5px dashed #047857;
+  color: #065f46;
+  padding: 2px 8px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  transform: rotate(2deg);
+  background: rgba(16, 185, 129, 0.08);
+  display: inline-block;
+  text-transform: uppercase;
+  font-size: 10px;
+  border-radius: 4px;
+}
+
+.stamp-badge-reunited {
+  border: 1.5px solid #15803d;
+  color: #14532d;
+  padding: 2px 8px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  background: rgba(34, 197, 94, 0.12);
+  display: inline-block;
+  text-transform: uppercase;
+  font-size: 10px;
+  border-radius: 4px;
+}
+
+/* Match Score Labels */
+.badge-strong {
+  background: #dcfce7;
+  color: #15803d;
+  border: 1px solid #86efac;
+}
+
+.badge-likely {
+  background: #fef3c7;
+  color: #b45309;
+  border: 1px solid #fde68a;
+}
+
+.badge-possible {
+  background: #f1f5f9;
+  color: #475569;
+  border: 1px solid #cbd5e1;
+}
+
+/* Map Markers and Tooltips */
+.zone-label-pill {
+  background: rgba(40, 54, 24, 0.88);
+  color: #F7F4EE;
+  padding: 3px 8px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 600;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.map-pin-lost {
+  width: 14px;
+  height: 14px;
+  background: #dc2626;
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+  box-shadow: 0 0 8px rgba(220, 38, 38, 0.8);
+  cursor: pointer;
+}
+
+.map-pin-found {
+  width: 14px;
+  height: 14px;
+  background: #16a34a;
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+  box-shadow: 0 0 8px rgba(22, 163, 74, 0.8);
+  cursor: pointer;
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #F4EFEA;
+}
+::-webkit-scrollbar-thumb {
+  background: #CCD5AE;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #606C38;
+}

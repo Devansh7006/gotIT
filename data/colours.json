@@ -1,0 +1,78 @@
+{
+  "blue": [
+    "navy blue",
+    "royal blue",
+    "sky blue",
+    "dark blue",
+    "light blue",
+    "navy",
+    "cyan",
+    "blue"
+  ],
+  "grey": [
+    "charcoal",
+    "dark grey",
+    "light grey",
+    "dark gray",
+    "light gray",
+    "gray",
+    "ash",
+    "grey"
+  ],
+  "red": [
+    "maroon",
+    "wine",
+    "dark red",
+    "crimson",
+    "red"
+  ],
+  "silver": [
+    "steel",
+    "metallic",
+    "chrome",
+    "silver"
+  ],
+  "brown": [
+    "tan",
+    "khaki",
+    "beige",
+    "brown"
+  ],
+  "white": [
+    "off white",
+    "cream",
+    "ivory",
+    "white"
+  ],
+  "black": [
+    "jet black",
+    "dark black",
+    "matte black",
+    "black"
+  ],
+  "green": [
+    "olive green",
+    "dark green",
+    "light green",
+    "olive",
+    "green"
+  ],
+  "yellow": [
+    "golden",
+    "amber",
+    "gold",
+    "yellow"
+  ],
+  "purple": [
+    "violet",
+    "lavender",
+    "purple"
+  ],
+  "pink": [
+    "rose",
+    "pink"
+  ],
+  "orange": [
+    "orange"
+  ]
+}

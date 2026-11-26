@@ -1,0 +1,73 @@
+{
+  "sipper": "water_bottle",
+  "flask": "water_bottle",
+  "thermos": "water_bottle",
+  "bottle": "water_bottle",
+  "steel bottle": "water_bottle",
+  "water botle": "water_bottle",
+  "water bottle": "water_bottle",
+  "botle": "water_bottle",
+
+  "id crd": "id_card",
+  "college id": "id_card",
+  "student id": "id_card",
+  "identity card": "id_card",
+  "gla id card": "id_card",
+  "id card": "id_card",
+  "id": "id_card",
+
+  "jacket": "hoodie",
+  "sweatshirt": "hoodie",
+  "hoody": "hoodie",
+  "zipper jacket": "hoodie",
+  "hoodie": "hoodie",
+
+  "chhatri": "umbrella",
+  "umbrela": "umbrella",
+  "folding umbrella": "umbrella",
+  "umbrella": "umbrella",
+
+  "airdopes": "earphones",
+  "tws": "earphones",
+  "earbuds": "earphones",
+  "headphones": "earphones",
+  "earphone case": "earphones",
+  "band": "earphones",
+  "earphones": "earphones",
+
+  "adapter": "charger",
+  "cable": "charger",
+  "phone charger": "charger",
+  "charging cable": "charger",
+  "chargr": "charger",
+  "type c cable": "charger",
+  "charger": "charger",
+
+  "calc": "calculator",
+  "casio calculator": "calculator",
+  "scientific calculator": "calculator",
+  "calculator": "calculator",
+
+  "purse": "wallet",
+  "walet": "wallet",
+  "card holder": "wallet",
+  "wallet": "wallet",
+
+  "bag": "backpack",
+  "bagpack": "backpack",
+  "laptop bag": "backpack",
+  "school bag": "backpack",
+  "black bag": "backpack",
+  "backpack": "backpack",
+
+  "room key": "keys",
+  "keychain": "keys",
+  "key bunch": "keys",
+  "keys with tag": "keys",
+  "key": "keys",
+  "keys": "keys",
+
+  "smartwatch": "watch",
+  "wrist watch": "watch",
+  "watch": "watch"
+}

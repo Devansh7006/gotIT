@@ -1,0 +1,609 @@
+{
+  "campus_center": {
+    "lat": 27.621298,
+    "lng": 77.579659
+  },
+  "campus_bounds": {
+    "top_left": null,
+    "bottom_right": null
+  },
+  "zones": [
+    {
+      "id": 1,
+      "name": "Main Gate",
+      "aliases": [
+        "gate",
+        "entrance",
+        "main entrance",
+        "security gate"
+      ],
+      "lat": 27.605328,
+      "lng": 77.59244,
+      "nearby_zone_ids": [
+        2,
+        3,
+        4,
+        15,
+        17,
+        18,
+        19
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Central Library",
+      "aliases": [
+        "library",
+        "lib",
+        "reading room",
+        "central lib"
+      ],
+      "lat": 27.606064,
+      "lng": 77.593705,
+      "nearby_zone_ids": [
+        1,
+        3,
+        4,
+        12,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Canteen",
+      "aliases": [
+        "food court",
+        "cafeteria",
+        "mess",
+        "cafe",
+        "tuck shop"
+      ],
+      "lat": 27.604991,
+      "lng": 77.592935,
+      "nearby_zone_ids": [
+        1,
+        2,
+        4,
+        15,
+        16,
+        17,
+        18,
+        19
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Administrative Block",
+      "aliases": [
+        "admin",
+        "admin block",
+        "office",
+        "reception"
+      ],
+      "lat": 27.605796,
+      "lng": 77.593729,
+      "nearby_zone_ids": [
+        1,
+        2,
+        3,
+        12,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Engineering Block",
+      "aliases": [
+        "engineering",
+        "engg block",
+        "academic block",
+        "classroom",
+        "lab",
+        "labs"
+      ],
+      "lat": null,
+      "lng": null,
+      "nearby_zone_ids": []
+    },
+    {
+      "id": 6,
+      "name": "Pharmacy Block",
+      "aliases": [
+        "pharmacy",
+        "pharma block"
+      ],
+      "lat": null,
+      "lng": null,
+      "nearby_zone_ids": []
+    },
+    {
+      "id": 7,
+      "name": "Management Block",
+      "aliases": [
+        "management",
+        "mba block",
+        "business school"
+      ],
+      "lat": null,
+      "lng": null,
+      "nearby_zone_ids": []
+    },
+    {
+      "id": 8,
+      "name": "Boys Hostel",
+      "aliases": [
+        "boys hostel",
+        "hostel"
+      ],
+      "lat": null,
+      "lng": null,
+      "nearby_zone_ids": []
+    },
+    {
+      "id": 9,
+      "name": "Girls Hostel",
+      "aliases": [
+        "girls hostel",
+        "ladies hostel"
+      ],
+      "lat": null,
+      "lng": null,
+      "nearby_zone_ids": []
+    },
+    {
+      "id": 10,
+      "name": "Sports Ground",
+      "aliases": [
+        "ground",
+        "playground",
+        "stadium",
+        "cricket ground",
+        "gym",
+        "court"
+      ],
+      "lat": null,
+      "lng": null,
+      "nearby_zone_ids": []
+    },
+    {
+      "id": 11,
+      "name": "Parking",
+      "aliases": [
+        "parking lot",
+        "bike parking",
+        "car parking"
+      ],
+      "lat": null,
+      "lng": null,
+      "nearby_zone_ids": []
+    },
+    {
+      "id": 12,
+      "name": "Auditorium",
+      "aliases": [
+        "audi",
+        "seminar hall",
+        "convention hall"
+      ],
+      "lat": 27.605874,
+      "lng": 77.595852,
+      "nearby_zone_ids": [
+        2,
+        4,
+        15,
+        16,
+        17,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ]
+    },
+    {
+      "id": 13,
+      "name": "Health Centre",
+      "aliases": [
+        "medical",
+        "dispensary",
+        "clinic",
+        "hospital"
+      ],
+      "lat": null,
+      "lng": null,
+      "nearby_zone_ids": []
+    },
+    {
+      "id": 14,
+      "name": "Main Gate",
+      "aliases": [
+        "main gate"
+      ],
+      "lat": null,
+      "lng": null,
+      "nearby_zone_ids": []
+    },
+    {
+      "id": 15,
+      "name": "AB1",
+      "aliases": [
+        "ab1"
+      ],
+      "lat": 27.605928,
+      "lng": 77.593814,
+      "nearby_zone_ids": [
+        1,
+        2,
+        3,
+        4,
+        12,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ]
+    },
+    {
+      "id": 16,
+      "name": "aCADEMIC bLOCK 3",
+      "aliases": [
+        "academic block 3"
+      ],
+      "lat": 27.606167,
+      "lng": 77.595018,
+      "nearby_zone_ids": [
+        2,
+        3,
+        4,
+        12,
+        15,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25
+      ]
+    },
+    {
+      "id": 17,
+      "name": "NINAD GROUND",
+      "aliases": [
+        "ninad ground"
+      ],
+      "lat": 27.6055,
+      "lng": 77.594574,
+      "nearby_zone_ids": [
+        1,
+        2,
+        3,
+        4,
+        12,
+        15,
+        16,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        25
+      ]
+    },
+    {
+      "id": 18,
+      "name": "Yamuna Hostel",
+      "aliases": [
+        "yamuna hostel"
+      ],
+      "lat": 27.606458,
+      "lng": 77.592773,
+      "nearby_zone_ids": [
+        1,
+        2,
+        3,
+        4,
+        15,
+        16,
+        17,
+        19
+      ]
+    },
+    {
+      "id": 19,
+      "name": "KC GROUND",
+      "aliases": [
+        "kc ground"
+      ],
+      "lat": 27.606353,
+      "lng": 77.594324,
+      "nearby_zone_ids": [
+        1,
+        2,
+        3,
+        4,
+        12,
+        15,
+        16,
+        17,
+        18,
+        20,
+        21,
+        22
+      ]
+    },
+    {
+      "id": 20,
+      "name": "Academic Block 7",
+      "aliases": [
+        "academic block 7"
+      ],
+      "lat": 27.606586,
+      "lng": 77.59556,
+      "nearby_zone_ids": [
+        2,
+        4,
+        12,
+        15,
+        16,
+        17,
+        19,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26
+      ]
+    },
+    {
+      "id": 21,
+      "name": "Academic Block 8",
+      "aliases": [
+        "academic block 8"
+      ],
+      "lat": 27.606292,
+      "lng": 77.595851,
+      "nearby_zone_ids": [
+        2,
+        4,
+        12,
+        15,
+        16,
+        17,
+        19,
+        20,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ]
+    },
+    {
+      "id": 22,
+      "name": "D block hostel",
+      "aliases": [
+        "d block hostel"
+      ],
+      "lat": 27.605507,
+      "lng": 77.596339,
+      "nearby_zone_ids": [
+        12,
+        16,
+        17,
+        19,
+        20,
+        21,
+        23,
+        24,
+        25,
+        26,
+        27
+      ]
+    },
+    {
+      "id": 23,
+      "name": "C block",
+      "aliases": [
+        "c block"
+      ],
+      "lat": 27.606059,
+      "lng": 77.597026,
+      "nearby_zone_ids": [
+        12,
+        16,
+        17,
+        20,
+        21,
+        22,
+        24,
+        25,
+        26,
+        27,
+        29
+      ]
+    },
+    {
+      "id": 24,
+      "name": "B block hostel",
+      "aliases": [
+        "b block hostel"
+      ],
+      "lat": 27.605736,
+      "lng": 77.597192,
+      "nearby_zone_ids": [
+        12,
+        16,
+        20,
+        21,
+        22,
+        23,
+        25,
+        26,
+        27,
+        28,
+        29
+      ]
+    },
+    {
+      "id": 25,
+      "name": "A Block Hostel",
+      "aliases": [
+        "a block hostel"
+      ],
+      "lat": 27.605412,
+      "lng": 77.596865,
+      "nearby_zone_ids": [
+        12,
+        16,
+        17,
+        20,
+        21,
+        22,
+        23,
+        24,
+        26,
+        27,
+        29
+      ]
+    },
+    {
+      "id": 26,
+      "name": "E block hostel",
+      "aliases": [
+        "e block hostel"
+      ],
+      "lat": 27.605598,
+      "lng": 77.597659,
+      "nearby_zone_ids": [
+        12,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        27,
+        28,
+        29
+      ]
+    },
+    {
+      "id": 27,
+      "name": "F block hostel",
+      "aliases": [
+        "f block hostel"
+      ],
+      "lat": 27.605365,
+      "lng": 77.597804,
+      "nearby_zone_ids": [
+        12,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        28,
+        29
+      ]
+    },
+    {
+      "id": 28,
+      "name": "Cricket Ground",
+      "aliases": [
+        "cricket ground"
+      ],
+      "lat": 27.605007,
+      "lng": 77.599584,
+      "nearby_zone_ids": [
+        24,
+        26,
+        27,
+        29,
+        30,
+        31
+      ]
+    },
+    {
+      "id": 29,
+      "name": "Wings",
+      "aliases": [
+        "wings"
+      ],
+      "lat": 27.604566,
+      "lng": 77.598838,
+      "nearby_zone_ids": [
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        30,
+        31
+      ]
+    },
+    {
+      "id": 30,
+      "name": "I and J block",
+      "aliases": [
+        "i and j block"
+      ],
+      "lat": 27.604404,
+      "lng": 77.600524,
+      "nearby_zone_ids": [
+        28,
+        29,
+        31
+      ]
+    },
+    {
+      "id": 31,
+      "name": "G and H block",
+      "aliases": [
+        "g and h block"
+      ],
+      "lat": 27.604722,
+      "lng": 77.601241,
+      "nearby_zone_ids": [
+        28,
+        29,
+        30
+      ]
+    },
+    {
+      "id": 32,
+      "name": "Academic BLock 12",
+      "aliases": [
+        "academic block 12"
+      ],
+      "lat": 27.601809,
+      "lng": 77.597344,
+      "nearby_zone_ids": []
+    }
+  ]
+}

@@ -1,0 +1,502 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-cream: #F7F4EE;
+  --bg-parchment: #EAE3D2;
+  --olive-forest: #283618;
+  --olive-hunter: #3D4D29;
+  --olive-sage: #606C38;
+  --earth-brass: #DDA15E;
+  --earth-leather: #BC6C25;
+  --earth-manila: #5c4033;
+}
+
+body {
+  background-color: #F7F4EE;
+  background-image: 
+    radial-gradient(#606C38 0.5px, transparent 0.5px),
+    linear-gradient(to bottom, rgba(247, 244, 238, 0.95), rgba(234, 227, 210, 0.95));
+  background-size: 24px 24px, 100% 100%;
+  color: #283618;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  overflow-x: hidden;
+}
+
+/* Glassmorphism Classes */
+.glass-pill {
+  background: rgba(247, 244, 238, 0.78);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(61, 77, 41, 0.14);
+  box-shadow: 0 4px 20px -2px rgba(40, 54, 24, 0.08);
+}
+
+.glass-card {
+  background: rgba(253, 252, 247, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(61, 77, 41, 0.12);
+}
+
+/* ========================================================
+   PROPER HANGING LUGGAGE TAG ANIMATIONS & TWINE SUSPENSION
+   ======================================================== */
+
+.hanging-unit {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 32px;
+  perspective: 1000px;
+}
+
+/* Brass Wall Pin / Tack */
+.hanging-pin {
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #e6be8a 0%, #a3703c 55%, #593b1d 100%);
+  box-shadow: 
+    0 3px 6px rgba(0, 0, 0, 0.35),
+    inset 0 1px 1px rgba(255, 255, 255, 0.6);
+  z-index: 20;
+}
+
+/* Jute Twine Loop from Wall Pin to Tag Grommet */
+.hanging-twine {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 2px;
+  height: 32px;
+  background: repeating-linear-gradient(
+    180deg,
+    #c4b093 0px,
+    #c4b093 4px,
+    #8f7556 4px,
+    #8f7556 8px
+  );
+  box-shadow: 1px 2px 4px rgba(40, 20, 10, 0.25);
+  transform-origin: top center;
+  z-index: 10;
+  transition: transform 0.4s ease;
+}
+
+/* Kraft Luggage Tag Styling */
+.luggage-tag {
+  position: relative;
+  width: 100%;
+  background-color: #dfcaa7;
+  background-image: 
+    radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.45) 0%, transparent 60%),
+    repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(92, 64, 51, 0.02) 2px, rgba(92, 64, 51, 0.02) 4px);
+  clip-path: polygon(
+    28px 0%,
+    calc(100% - 28px) 0%,
+    100% 32px,
+    100% 100%,
+    0% 100%,
+    0% 32px
+  );
+  box-shadow: 
+    0 16px 36px -8px rgba(60, 42, 28, 0.28),
+    0 4px 10px rgba(60, 42, 28, 0.12),
+    inset 0 1px 2px rgba(255, 255, 255, 0.6),
+    inset 0 -2px 4px rgba(92, 64, 51, 0.15);
+  transform-origin: 50% 14px; /* Pivot precisely around the top brass grommet */
+  transition: box-shadow 0.4s ease, filter 0.4s ease;
+  will-change: transform;
+}
+
+/* Brass Grommet at Top Center */
+.luggage-grommet {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: #2b1d0c;
+  border: 2.5px solid #a3703c;
+  box-shadow: 
+    inset 0 2px 4px rgba(0,0,0,0.8),
+    0 1px 3px rgba(255,255,255,0.4);
+  z-index: 15;
+}
+
+/* Natural Hanging Ambient Sway Animations (4 organic rhythms) */
+@keyframes tagSwayA {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(2.2deg); }
+  50% { transform: rotate(-0.5deg); }
+  75% { transform: rotate(-2.0deg); }
+}
+
+@keyframes tagSwayB {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-1.8deg); }
+  50% { transform: rotate(0.8deg); }
+  75% { transform: rotate(2.4deg); }
+}
+
+@keyframes tagSwayC {
+  0%, 100% { transform: rotate(0deg); }
+  30% { transform: rotate(2.5deg); }
+  60% { transform: rotate(-2.2deg); }
+  85% { transform: rotate(1.0deg); }
+}
+
+@keyframes tagSwayD {
+  0%, 100% { transform: rotate(0deg); }
+  20% { transform: rotate(-2.4deg); }
+  55% { transform: rotate(1.9deg); }
+  80% { transform: rotate(-1.2deg); }
+}
+
+.luggage-tag-sway-1 {
+  animation: tagSwayA 5.6s ease-in-out infinite;
+}
+.luggage-tag-sway-2 {
+  animation: tagSwayB 6.2s ease-in-out infinite;
+}
+.luggage-tag-sway-3 {
+  animation: tagSwayC 4.9s ease-in-out infinite;
+}
+.luggage-tag-sway-4 {
+  animation: tagSwayD 5.8s ease-in-out infinite;
+}
+
+/* Physics-based Hover Swing Impulse */
+@keyframes hoverSwing {
+  0% { transform: rotate(0deg) translateY(-2px) scale(1.02); }
+  20% { transform: rotate(4.8deg) translateY(-4px) scale(1.03); }
+  45% { transform: rotate(-3.6deg) translateY(-3px) scale(1.03); }
+  70% { transform: rotate(2.0deg) translateY(-2px) scale(1.025); }
+  85% { transform: rotate(-1.0deg) translateY(-2px) scale(1.025); }
+  100% { transform: rotate(0.5deg) translateY(-3px) scale(1.025); }
+}
+
+.hanging-unit:hover .luggage-tag {
+  animation: hoverSwing 1.1s cubic-bezier(0.25, 1, 0.5, 1) forwards !important;
+  box-shadow: 
+    0 24px 48px -10px rgba(60, 42, 28, 0.38),
+    0 8px 18px rgba(60, 42, 28, 0.18),
+    inset 0 1px 2px rgba(255, 255, 255, 0.7);
+  filter: brightness(1.02);
+  z-index: 25;
+}
+
+.hanging-unit:hover .hanging-twine {
+  transform: translateX(-50%) rotate(2.5deg);
+}
+
+/* Entrance Drop & Settle Animation */
+@keyframes tagDropIn {
+  0% {
+    opacity: 0;
+    transform: translateY(-28px) rotate(8deg);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(4px) rotate(-5deg);
+  }
+  75% {
+    transform: translateY(-2px) rotate(2.5deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg);
+  }
+}
+
+.tag-drop-entrance {
+  animation: tagDropIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+}
+
+/* Stamp Badges */
+.stamp-badge-lost {
+  display: inline-block;
+  padding: 2px 8px;
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #c92a2a;
+  border: 1.5px dashed #c92a2a;
+  border-radius: 4px;
+  transform: rotate(-2deg);
+  background: rgba(255, 235, 235, 0.5);
+  letter-spacing: 0.05em;
+}
+
+.stamp-badge-found {
+  display: inline-block;
+  padding: 2px 8px;
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #2b8a3e;
+  border: 1.5px dashed #2b8a3e;
+  border-radius: 4px;
+  transform: rotate(2deg);
+  background: rgba(235, 251, 238, 0.5);
+  letter-spacing: 0.05em;
+}
+
+/* ========================================================
+   PHYSICAL RUBBER STAMP SLAM & REUNITED INK ANIMATIONS
+   ======================================================== */
+
+/* Physical Stamp Tool that slams down and lifts */
+@keyframes stampToolSlam {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -180px) scale(2.6) rotate(-18deg);
+  }
+  25% {
+    opacity: 1;
+    transform: translate(-50%, -70px) scale(1.6) rotate(-10deg);
+  }
+  44% {
+    transform: translate(-50%, 0px) scale(1.0) rotate(-3deg);
+  }
+  50% {
+    /* IMPACT */
+    transform: translate(-50%, 2px) scale(0.96) rotate(-2deg);
+  }
+  58% {
+    /* Rebound */
+    transform: translate(-50%, -14px) scale(1.05) rotate(-1deg);
+  }
+  68% {
+    transform: translate(-50%, -6px) scale(1.02) rotate(-2deg);
+  }
+  82% {
+    /* Lift away */
+    opacity: 0.95;
+    transform: translate(-50%, -90px) scale(1.5) rotate(10deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -200px) scale(2.2) rotate(20deg);
+  }
+}
+
+.stamp-tool-slamming {
+  animation: stampToolSlam 1.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  pointer-events: none;
+  z-index: 50;
+}
+
+/* Card vibration on impact */
+@keyframes stampCardVibration {
+  0%, 43% { transform: scale(1) translate(0, 0); }
+  45% { transform: scale(0.97) translate(-2px, 3px); }
+  52% { transform: scale(1.01) translate(3px, -2px); }
+  60% { transform: scale(0.99) translate(-1px, 2px); }
+  72% { transform: scale(1.005) translate(1px, -1px); }
+  85%, 100% { transform: scale(1) translate(0, 0); }
+}
+
+.stamp-card-shake {
+  animation: stampCardVibration 1.35s cubic-bezier(0.2, 0.8, 0.3, 1) forwards;
+}
+
+/* Ink mark impression popping in at impact */
+@keyframes inkStampPop {
+  0%, 44% {
+    opacity: 0;
+    transform: scale(2.2) rotate(-12deg);
+    filter: blur(6px);
+  }
+  48% {
+    opacity: 1;
+    transform: scale(0.95) rotate(-3.5deg);
+    filter: blur(0px);
+  }
+  56% {
+    transform: scale(1.06) rotate(-3.5deg);
+  }
+  68%, 100% {
+    opacity: 1;
+    transform: scale(1.0) rotate(-3.5deg);
+  }
+}
+
+.ink-stamp-animated {
+  animation: inkStampPop 1.35s cubic-bezier(0.15, 0.9, 0.2, 1.2) forwards;
+}
+
+/* Shockwave ring expanding on impact */
+@keyframes inkShockwaveRing {
+  0%, 46% {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+  48% {
+    opacity: 0.9;
+    transform: scale(0.6);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.6);
+  }
+}
+
+.ink-shockwave {
+  animation: inkShockwaveRing 1.35s ease-out forwards;
+}
+
+/* Authentic Physical Reunited Rubber Stamp Seal */
+.rubber-stamp-reunited {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 18px;
+  border: 3.5px solid #1e3a8a;
+  outline: 1.5px dashed #1e3a8a;
+  outline-offset: -5px;
+  border-radius: 6px;
+  color: #1e3a8a;
+  background: rgba(238, 242, 255, 0.45);
+  font-family: 'Space Mono', monospace;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  transform: rotate(-3.5deg);
+  box-shadow: 
+    inset 0 0 8px rgba(30, 58, 138, 0.25),
+    0 2px 6px rgba(30, 58, 138, 0.2);
+  user-select: none;
+}
+
+.rubber-stamp-reunited::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(#1e3a8a 0.5px, transparent 0.5px);
+  background-size: 4px 4px;
+  opacity: 0.15;
+  pointer-events: none;
+}
+
+.stamp-badge-reunited {
+  display: inline-block;
+  padding: 2px 8px;
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #364fc7;
+  border: 1.5px dashed #364fc7;
+  border-radius: 4px;
+  transform: rotate(-1deg);
+  background: rgba(237, 242, 255, 0.5);
+  letter-spacing: 0.05em;
+}
+
+.stamp-badge-reunited-animated {
+  display: inline-block;
+  padding: 3px 9px;
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: #1e3a8a;
+  border: 2px solid #1e3a8a;
+  outline: 1px dashed #1e3a8a;
+  outline-offset: -3px;
+  border-radius: 4px;
+  transform: rotate(-3deg);
+  background: rgba(238, 242, 255, 0.75);
+  letter-spacing: 0.08em;
+  box-shadow: 0 2px 6px rgba(30, 58, 138, 0.25);
+  animation: inkStampPop 0.8s cubic-bezier(0.15, 0.9, 0.2, 1.2) both;
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(234, 227, 210, 0.5);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(96, 108, 56, 0.4);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(40, 54, 24, 0.6);
+}
+
+/* ========================================================
+   THERMAL RECEIPT PRINTER MECHANICAL EXTRUSION ANIMATION
+   ======================================================== */
+
+.dotted-leader {
+  border-bottom: 1.5px dotted rgba(28, 25, 23, 0.45);
+  margin-bottom: 3px;
+}
+
+.receipt-sawtooth-bottom {
+  background-color: #FAF8F5;
+  background-image: 
+    linear-gradient(135deg, #FAF8F5 33.333%, transparent 33.333%), 
+    linear-gradient(225deg, #FAF8F5 33.333%, transparent 33.333%);
+  background-size: 10px 10px;
+  background-repeat: repeat-x;
+  background-position: 0 0;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.25));
+}
+
+@keyframes thermalReceiptFeed {
+  0% {
+    transform: translateY(-98%);
+    opacity: 0.1;
+  }
+  12% {
+    transform: translateY(-80%);
+    opacity: 1;
+  }
+  26% {
+    transform: translateY(-62%);
+  }
+  42% {
+    transform: translateY(-44%);
+  }
+  58% {
+    transform: translateY(-26%);
+  }
+  74% {
+    transform: translateY(-10%);
+  }
+  88% {
+    transform: translateY(-1.5%);
+  }
+  95% {
+    transform: translateY(3px);
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.receipt-feed-animation {
+  animation: thermalReceiptFeed 2.95s cubic-bezier(0.18, 0.89, 0.32, 1.08) forwards;
+  will-change: transform;
+}
+

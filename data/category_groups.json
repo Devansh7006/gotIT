@@ -1,0 +1,27 @@
+{
+  "bag_backpack": [
+    "backpack",
+    "wallet"
+  ],
+  "audio_wearables": [
+    "earphones",
+    "watch"
+  ],
+  "electronics_accessories": [
+    "charger",
+    "calculator"
+  ],
+  "personal_items": [
+    "keys",
+    "umbrella"
+  ],
+  "hydration": [
+    "water_bottle"
+  ],
+  "documents": [
+    "id_card"
+  ],
+  "apparel": [
+    "hoodie"
+  ]
+}
